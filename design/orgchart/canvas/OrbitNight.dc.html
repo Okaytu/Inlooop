@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Org chart, orbit at night</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.face{position:absolute;display:grid;place-items:center;width:60px;height:60px;border-radius:999px;background:#262523;font-size:17px;color:#EDECE8}
+.name{position:absolute;transform:translateX(-50%);padding:2px 10px;border-radius:999px;background:rgba(38,37,35,0.92);color:#EDECE8;font-size:13px;white-space:nowrap}
+</style>
+</helmet>
+<div style="width: 1200px; height: 880px; box-sizing: border-box; padding: 32px 40px; font-family: 'Urbanist', system-ui, sans-serif; color: #EDECE8; background: linear-gradient(180deg, #22211F, #171614)">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px">
+    <h1 style="margin: 0; font-size: 24px; font-weight: 500">Org chart</h1>
+    <p style="margin: 0; font-size: 14px; color: #BAB8B0">Inloop in Night: the same orbit, lit from inside.</p>
+  </div>
+  <section aria-label="Org chart" style="position: relative; height: 760px; border-radius: 28px; background: rgba(38,37,35,0.6); box-shadow: inset 0 0 0 1px rgba(237,236,232,0.06); overflow: hidden">
+    <sc-for list="{{ discs }}" as="d" hint-placeholder-count="3">
+      <div aria-hidden="true" style="position: absolute; left: {{ d.x }}px; top: {{ d.y }}px; width: {{ d.size }}px; height: {{ d.size }}px; border-radius: 999px; background: {{ d.bg }}; box-shadow: inset 0 0 0 1px {{ d.edge }}"></div>
+    </sc-for>
+    <sc-for list="{{ labels }}" as="l" hint-placeholder-count="3">
+      <p style="position: absolute; left: 560px; top: {{ l.y }}px; transform: translateX(-50%); margin: 0; font-size: 13px; font-weight: 500; color: {{ l.ink }}">{{ l.text }}</p>
+    </sc-for>
+    <sc-for list="{{ lines }}" as="ln" hint-placeholder-count="6">
+      <div aria-hidden="true" style="position: absolute; left: {{ ln.x }}px; top: {{ ln.y }}px; width: {{ ln.len }}px; height: 0; border-top: 1.5px solid rgba(237,236,232,0.22); transform-origin: 0 0; transform: rotate({{ ln.deg }}deg)"></div>
+    </sc-for>
+    <sc-for list="{{ people }}" as="p" hint-placeholder-count="8">
+      <div>
+        <span class="face" role="img" aria-label="{{ p.label }}" style="left: {{ p.fx }}px; top: {{ p.fy }}px; box-shadow: 0 0 0 2px {{ p.ring }}, 0 0 26px {{ p.glow }}">{{ p.initials }}</span>
+        <span class="name" style="left: {{ p.cx }}px; top: {{ p.ny }}px">{{ p.first }}</span>
+      </div>
+    </sc-for>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const people = [
+      { id: 'nit', name: 'Nit Gami', initials: 'NG', level: 'top', boss: null },
+      { id: 'meera', name: 'Meera Shah', initials: 'MS', level: 'top', boss: null },
+      { id: 'ravi', name: 'Ravi Kumar', initials: 'RK', level: 'middle', boss: 'nit' },
+      { id: 'priya', name: 'Priya Nair', initials: 'PN', level: 'middle', boss: 'meera' },
+      { id: 'asha', name: 'Asha Patel', initials: 'AP', level: 'lower', boss: 'ravi' },
+      { id: 'kiran', name: 'Kiran Rao', initials: 'KR', level: 'lower', boss: 'ravi' },
+      { id: 'manoj', name: 'Manoj Iyer', initials: 'MI', level: 'lower', boss: 'ravi' },
+      { id: 'esha', name: 'Esha Desai', initials: 'ED', level: 'lower', boss: 'priya' }
+    ];
+    const CX = 560, CY = 392;
+    const RING = { top: 74, middle: 196, lower: 318 };
+    const LABEL = { top: '#85B7EB', middle: '#97C459', lower: '#EF9F27' };
+    const GLOW = { top: 'rgba(133,183,235,0.35)', middle: 'rgba(151,196,89,0.3)', lower: 'rgba(239,159,39,0.3)' };
+    const kids = (id) => people.filter((p) => p.boss === id);
+    const pos = {};
+    let cursor = 0;
+    const place = (p) => { const ch = kids(p.id); if (!ch.length) { pos[p.id] = cursor + 0.5; cursor += 1; return; } const s = cursor; ch.forEach(place); pos[p.id] = (s + cursor) / 2; };
+    people.filter((p) => !p.boss).forEach(place);
+    const at = (p) => { const a = (-90 + (pos[p.id] / cursor) * 360) * Math.PI / 180; return { x: CX + RING[p.level] * Math.cos(a), y: CY + RING[p.level] * Math.sin(a) }; };
+    const disc = (r, bg, edge) => ({ x: CX - r, y: CY - r, size: 2 * r, bg, edge });
+    return {
+      discs: [disc(372, '#3D2B13', 'rgba(239,159,39,0.25)'), disc(256, '#24371A', 'rgba(151,196,89,0.25)'), disc(134, '#173049', 'rgba(133,183,235,0.3)')],
+      labels: [
+        { y: CY - 372 + 12, text: 'Lower management', ink: LABEL.lower },
+        { y: CY - 256 + 12, text: 'Middle management', ink: LABEL.middle },
+        { y: CY - 134 + 12, text: 'Top', ink: LABEL.top }
+      ],
+      lines: people.filter((p) => p.boss).map((p) => {
+        const a = at(people.find((m) => m.id === p.boss)), b = at(p), dx = b.x - a.x, dy = b.y - a.y;
+        return { x: Math.round(a.x), y: Math.round(a.y), len: Math.round(Math.hypot(dx, dy)), deg: Math.round(Math.atan2(dy, dx) * 1800 / Math.PI) / 10 };
+      }),
+      people: people.map((p) => {
+        const c = at(p);
+        return {
+          initials: p.initials, first: p.name.split(' ')[0], ring: LABEL[p.level], glow: GLOW[p.level],
+          label: p.name + ', ' + p.level + ' management',
+          fx: Math.round(c.x - 30), fy: Math.round(c.y - 30), cx: Math.round(c.x), ny: Math.round(c.y + 36)
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

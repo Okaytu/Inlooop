@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team: invite several people</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#393939}a:hover{color:#5F5E5A}
+</style>
+</helmet>
+<div style="width: 1270px; height: 1180px; box-sizing: border-box; padding: 40px; display: flex; gap: 40px; align-items: flex-start; background: linear-gradient(180deg, #D9D9D9, #BDBDBD); font-family: Urbanist, 'Helvetica Neue', Arial, sans-serif; color: #393939">
+
+  <!-- Desktop: the invite card in its "Several people" state -->
+  <section aria-labelledby="inv-d" style="width: 760px; flex-shrink: 0; box-sizing: border-box; background: rgba(255,255,255,0.92); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 2px 6px rgba(57,57,57,0.06), 0 24px 48px rgba(57,57,57,0.10)">
+    <h2 id="inv-d" style="margin: 0; font-size: 22px; font-weight: 500">Invite people</h2>
+    <div role="tablist" aria-label="How many" style="display: flex; width: 340px; height: 44px; box-sizing: border-box; padding: 4px; background: #EFEDE6; border-radius: 999px">
+      <button type="button" role="tab" aria-selected="false" style="flex: 1; border: 0; background: transparent; border-radius: 999px; font: inherit; font-size: 15px; color: #5F5E5A">One person</button>
+      <button type="button" role="tab" aria-selected="true" style="flex: 1; border: 0; background: #FFFFFF; border-radius: 999px; font: inherit; font-size: 15px; color: #393939; box-shadow: 0 1px 3px rgba(57,57,57,0.10)">Several people</button>
+    </div>
+
+    <label style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; color: #5F5E5A">Paste one person per line: name, email, and if you like their layer and who they report to</span>
+      <textarea rows="4" style="box-sizing: border-box; width: 100%; resize: none; font: inherit; font-size: 15px; line-height: 1.7; color: #393939; background: #F7F6F2; border: 1px solid #E5E3DC; border-radius: 16px; padding: 12px 16px">Kavya Menon, kavya@company.com, Lower, Parth
+Rohan Shah, rohan@company.com, Middle
+Meera Iyer, meera@company.com
+Arjun Rao, kavya@company.com</textarea>
+    </label>
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+      <span style="font-size: 14px; color: #5F5E5A">or</span>
+      <button type="button" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border: 1px solid #E5E3DC; background: #FFFFFF; border-radius: 999px; font: inherit; font-size: 15px; color: #393939">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        Upload a spreadsheet
+      </button>
+      <a href="#template" style="font-size: 14px; color: #393939; text-underline-offset: 3px">Download the template</a>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px; border-top: 1px solid #E5E3DC; padding-top: 18px">
+      <span style="font-size: 16px; font-weight: 500">Preview</span>
+      <span style="background: #EAF3DE; color: #27500A; font-size: 13px; border-radius: 999px; padding: 4px 10px">3 ready</span>
+      <span style="background: #FCEBEB; color: #791F1F; font-size: 13px; border-radius: 999px; padding: 4px 10px">1 to fix</span>
+    </div>
+    <div role="table" aria-label="People to invite" style="display: flex; flex-direction: column; font-size: 14px">
+      <div role="row" style="display: grid; grid-template-columns: minmax(0, 1.6fr) 130px 130px minmax(0, 1.2fr); gap: 12px; padding: 0 4px 8px; font-size: 13px; color: #5F5E5A">
+        <span role="columnheader">Person</span><span role="columnheader">Layer</span><span role="columnheader">Reports to</span><span role="columnheader"></span>
+      </div>
+      <div role="row" style="display: grid; grid-template-columns: minmax(0, 1.6fr) 130px 130px minmax(0, 1.2fr); gap: 12px; align-items: center; padding: 10px 4px; border-top: 1px solid #E5E3DC">
+        <span role="cell" style="display: flex; flex-direction: column"><span style="font-weight: 500">Kavya Menon</span><span style="color: #5F5E5A">kavya@company.com</span></span>
+        <span role="cell" style="display: inline-flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 12px; background: #EFEDE6; border-radius: 999px">Lower Mgt<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <span role="cell" style="display: inline-flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 12px; background: #EFEDE6; border-radius: 999px">Parth<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <span role="cell" style="display: inline-flex; align-items: center; gap: 6px; color: #3B6D11"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Ready</span>
+      </div>
+      <div role="row" style="display: grid; grid-template-columns: minmax(0, 1.6fr) 130px 130px minmax(0, 1.2fr); gap: 12px; align-items: center; padding: 10px 4px; border-top: 1px solid #E5E3DC">
+        <span role="cell" style="display: flex; flex-direction: column"><span style="font-weight: 500">Rohan Shah</span><span style="color: #5F5E5A">rohan@company.com</span></span>
+        <span role="cell" style="display: inline-flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 12px; background: #EFEDE6; border-radius: 999px">Middle Mgt<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <span role="cell" style="display: inline-flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 12px; background: #EFEDE6; border-radius: 999px">Nit Gami<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <span role="cell" style="display: inline-flex; align-items: center; gap: 6px; color: #3B6D11"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Ready</span>
+      </div>
+      <div role="row" style="display: grid; grid-template-columns: minmax(0, 1.6fr) 130px 130px minmax(0, 1.2fr); gap: 12px; align-items: center; padding: 10px 4px; border-top: 1px solid #E5E3DC">
+        <span role="cell" style="display: flex; flex-direction: column"><span style="font-weight: 500">Meera Iyer</span><span style="color: #5F5E5A">meera@company.com</span></span>
+        <span role="cell" style="display: inline-flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 12px; background: #EFEDE6; border-radius: 999px">Lower Mgt<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <span role="cell" style="display: inline-flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 12px; background: #EFEDE6; border-radius: 999px">Nit Gami<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <span role="cell" style="display: inline-flex; align-items: center; gap: 6px; color: #3B6D11"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Ready</span>
+      </div>
+      <div role="row" style="display: grid; grid-template-columns: minmax(0, 1.6fr) 130px 130px minmax(0, 1.2fr); gap: 12px; align-items: center; padding: 10px 4px; border-top: 1px solid #E5E3DC; background: #FCEBEB; border-radius: 16px">
+        <span role="cell" style="display: flex; flex-direction: column; padding-left: 8px"><span style="font-weight: 500">Arjun Rao</span><span style="color: #791F1F">kavya@company.com</span></span>
+        <span role="cell" style="color: #5F5E5A">–</span>
+        <span role="cell" style="color: #5F5E5A">–</span>
+        <span role="cell" style="display: flex; align-items: center; gap: 10px; color: #791F1F">Same email as Kavya <a href="#remove" style="color: #791F1F; text-underline-offset: 3px">Remove</a></span>
+      </div>
+    </div>
+    <p style="margin: 0; font-size: 14px; color: #5F5E5A; display: flex; align-items: center; gap: 8px; flex-wrap: wrap">No layer given? They go in
+      <span style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; background: #EFEDE6; border-radius: 999px; color: #393939">Lower Mgt<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+      reporting to
+      <span style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; background: #EFEDE6; border-radius: 999px; color: #393939">Nit Gami<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+    </p>
+
+    <label style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #E5E3DC; padding-top: 18px">
+      <span style="font-size: 13px; color: #5F5E5A">Add a note (optional)</span>
+      <textarea rows="2" style="box-sizing: border-box; width: 100%; resize: none; font: inherit; font-size: 15px; line-height: 1.5; color: #393939; background: #F7F6F2; border: 1px solid #E5E3DC; border-radius: 16px; padding: 12px 16px">Welcome aboard! Your first tasks are waiting for you.</textarea>
+      <span style="font-size: 13px; color: #5F5E5A">It goes into everyone’s invite email, signed with your name.</span>
+    </label>
+    <div style="display: flex; align-items: center; gap: 16px">
+      <p style="margin: 0; flex: 1; font-size: 13px; line-height: 1.5; color: #5F5E5A">Each person gets an email from [your Gmail] with a link to set their password. It works once, within 24 hours.</p>
+      <button type="button" style="height: 48px; padding: 0 28px; border: 0; background: #393939; color: #FFFFFF; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 500">Invite 3 people</button>
+    </div>
+  </section>
+
+  <!-- Phone width, the whole card scrolled through -->
+  <section aria-labelledby="inv-p" style="width: 390px; flex-shrink: 0; box-sizing: border-box; background: rgba(255,255,255,0.92); border-radius: 28px; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 2px 6px rgba(57,57,57,0.06), 0 24px 48px rgba(57,57,57,0.10)">
+    <h2 id="inv-p" style="margin: 0; font-size: 22px; font-weight: 500">Invite people</h2>
+    <div role="tablist" aria-label="How many" style="display: flex; height: 44px; box-sizing: border-box; padding: 4px; background: #EFEDE6; border-radius: 999px">
+      <button type="button" role="tab" aria-selected="false" style="flex: 1; border: 0; background: transparent; border-radius: 999px; font: inherit; font-size: 15px; color: #5F5E5A">One person</button>
+      <button type="button" role="tab" aria-selected="true" style="flex: 1; border: 0; background: #FFFFFF; border-radius: 999px; font: inherit; font-size: 15px; color: #393939; box-shadow: 0 1px 3px rgba(57,57,57,0.10)">Several people</button>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; color: #5F5E5A">One person per line: name, email, layer, reports to</span>
+      <textarea rows="4" style="box-sizing: border-box; width: 100%; resize: none; font: inherit; font-size: 15px; line-height: 1.6; color: #393939; background: #F7F6F2; border: 1px solid #E5E3DC; border-radius: 16px; padding: 12px 14px">Kavya Menon, kavya@company.com, Lower, Parth
+Rohan Shah, rohan@company.com, Middle
+Meera Iyer, meera@company.com
+Arjun Rao, kavya@company.com</textarea>
+    </label>
+    <button type="button" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border: 1px solid #E5E3DC; background: #FFFFFF; border-radius: 999px; font: inherit; font-size: 15px; color: #393939">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      Or upload a spreadsheet
+    </button>
+    <div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #E5E3DC; padding-top: 14px">
+      <span style="font-size: 16px; font-weight: 500">Preview</span>
+      <span style="background: #EAF3DE; color: #27500A; font-size: 12px; border-radius: 999px; padding: 3px 9px">3 ready</span>
+      <span style="background: #FCEBEB; color: #791F1F; font-size: 12px; border-radius: 999px; padding: 3px 9px">1 to fix</span>
+    </div>
+    <ul aria-label="People to invite" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+      <li style="display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; background: #F7F6F2; border-radius: 16px">
+        <span style="display: flex; justify-content: space-between"><span style="font-weight: 500">Kavya Menon</span><span style="color: #3B6D11">Ready</span></span>
+        <span style="color: #5F5E5A">kavya@company.com · Lower Mgt · Parth</span>
+      </li>
+      <li style="display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; background: #F7F6F2; border-radius: 16px">
+        <span style="display: flex; justify-content: space-between"><span style="font-weight: 500">Rohan Shah</span><span style="color: #3B6D11">Ready</span></span>
+        <span style="color: #5F5E5A">rohan@company.com · Middle Mgt · Nit Gami</span>
+      </li>
+      <li style="display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; background: #F7F6F2; border-radius: 16px">
+        <span style="display: flex; justify-content: space-between"><span style="font-weight: 500">Meera Iyer</span><span style="color: #3B6D11">Ready</span></span>
+        <span style="color: #5F5E5A">meera@company.com · Lower Mgt · Nit Gami</span>
+      </li>
+      <li style="display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; background: #FCEBEB; border-radius: 16px; color: #791F1F">
+        <span style="display: flex; justify-content: space-between"><span style="font-weight: 500">Arjun Rao</span><a href="#remove" style="color: #791F1F; text-underline-offset: 3px">Remove</a></span>
+        <span>Same email as Kavya</span>
+      </li>
+    </ul>
+    <label style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; color: #5F5E5A">Add a note (optional)</span>
+      <textarea rows="2" style="box-sizing: border-box; width: 100%; resize: none; font: inherit; font-size: 15px; line-height: 1.5; color: #393939; background: #F7F6F2; border: 1px solid #E5E3DC; border-radius: 16px; padding: 12px 14px">Welcome aboard! Your first tasks are waiting for you.</textarea>
+    </label>
+    <button type="button" style="height: 48px; border: 0; background: #393939; color: #FFFFFF; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 500">Invite 3 people</button>
+    <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5F5E5A; text-align: center">Each gets an email with a link to set their password. It works once, within 24 hours.</p>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1270,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

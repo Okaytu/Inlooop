@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team org chart on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.avatar{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:999px;background:#FFFFFF;border:1px solid #E5E3DC;font-size:12px;color:#393939}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;padding:8px 12px 8px 0;border:0;background:transparent;font:inherit;color:#393939;text-align:left;cursor:pointer;box-sizing:border-box}
+.tag{flex:none;padding:1px 8px;border-radius:999px;font-size:12px}
+.btn{height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-size:15px;cursor:pointer}
+.seg{flex:1;height:36px;border:0;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.chipbtn{height:36px;padding:0 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.row:focus-visible,.btn:focus-visible,.seg:focus-visible,.chipbtn:focus-visible,select:focus-visible{outline:1px solid #5F5E5A;outline-offset:2px}
+select{width:100%;height:48px;padding:0 14px;border-radius:16px;border:1px solid #E5E3DC;background:#F7F6F2;font:inherit;font-size:16px;color:#393939}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; font-family: 'Urbanist', system-ui, sans-serif; color: #393939; background: linear-gradient(180deg, #D9D9D9, #BDBDBD)">
+  <div style="padding: 12px 12px 0">
+    <header style="display: flex; align-items: center; gap: 8px; height: 64px; padding: 0 12px 0 16px; border-radius: 28px; background: rgba(255,255,255,0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7)">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M20.5 5.2A11 11 0 1 0 25 14" stroke="#393939" stroke-width="2.4" stroke-linecap="round"></path><circle cx="23.6" cy="7.6" r="3" fill="#F4BE50"></circle></svg>
+      <span style="font-size: 22px; font-weight: 500">inloop</span>
+      <span style="margin-left: auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: #393939; color: #FFFFFF" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+      </span>
+      <span class="avatar" style="width: 40px; height: 40px">NG</span>
+    </header>
+  </div>
+
+  <div style="padding: 18px 16px 0">
+    <h1 style="margin: 0 0 12px; font-size: 24px; font-weight: 500">Team</h1>
+    <nav aria-label="Team views" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #EFEDE6">
+      <a href="Phone.dc.html" style="flex: 1; display: grid; place-items: center; height: 36px; border-radius: 999px; font-size: 14px; color: #393939; text-decoration: none">People</a>
+      <a href="Phone.dc.html" aria-current="page" style="flex: 1; display: grid; place-items: center; height: 36px; border-radius: 999px; font-size: 14px; background: #393939; color: #FFFFFF; text-decoration: none">Org chart</a>
+      <a href="DepartmentsGrid.dc.html" style="flex: 1; display: grid; place-items: center; height: 36px; border-radius: 999px; font-size: 14px; color: #393939; text-decoration: none">Departments</a>
+    </nav>
+    <p style="margin: 12px 0 10px; font-size: 14px">Tap a person to change their level, manager or departments.</p>
+  </div>
+
+  <ul style="list-style: none; margin: 0 16px; padding: 6px 4px 6px 16px; border-radius: 28px; background: rgba(255,255,255,0.9); box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 10px 24px rgba(0,0,0,.06)">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+      <li style="padding-left: {{ r.indent }}px">
+        <button type="button" class="row" onClick="{{ r.open }}" aria-label="{{ r.label }}" style="border-left: {{ r.branch }}; padding-left: {{ r.pad }}px">
+          <span class="avatar">{{ r.initials }}</span>
+          <span style="flex: 1; min-width: 0; line-height: 1.3">
+            <span style="display: flex; align-items: center; gap: 6px">
+              <span style="font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.name }}</span>
+              <span class="tag" style="background: {{ r.tagBg }}; color: {{ r.tagFg }}">{{ r.level }}</span>
+            </span>
+            <span style="display: block; font-size: 13px; color: #5F5E5A">{{ r.line }}</span>
+          </span>
+          <sc-if value="{{ r.changed }}" hint-placeholder-val="{{ false }}">
+            <span style="flex: none; padding: 1px 8px; border-radius: 999px; background: #393939; color: #FFFFFF; font-size: 12px">Changed</span>
+          </sc-if>
+        </button>
+      </li>
+    </sc-for>
+  </ul>
+
+  <sc-if value="{{ bar.open }}" hint-placeholder-val="{{ false }}">
+    <div role="region" aria-label="Changes" style="position: absolute; left: 12px; right: 12px; bottom: 16px; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 18px; border-radius: 999px; background: #393939; color: #FFFFFF; box-shadow: 0 14px 40px rgba(0,0,0,0.25)">
+      <span style="flex: 1; font-size: 15px">{{ bar.text }}</span>
+      <button type="button" class="btn" onClick="{{ bar.discard }}" style="padding: 0 14px; background: rgba(255,255,255,0.14); color: #FFFFFF">Discard</button>
+      <button type="button" class="btn" onClick="{{ bar.apply }}" style="padding: 0 16px; background: #FFFFFF; color: #393939">Apply</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ sheet.open }}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0; background: rgba(57,57,57,0.25)">
+      <button type="button" aria-label="Close" onClick="{{ sheet.close }}" style="position: absolute; inset: 0; border: 0; background: transparent; cursor: pointer"></button>
+      <div role="dialog" aria-modal="true" aria-labelledby="sheet-title" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 10px 20px 28px; border-radius: 28px 28px 0 0; background: #FFFFFF; box-shadow: 0 -12px 40px rgba(0,0,0,0.15)">
+        <div aria-hidden="true" style="width: 40px; height: 4px; margin: 0 auto 14px; border-radius: 999px; background: #E5E3DC"></div>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span class="avatar" style="width: 44px; height: 44px; font-size: 14px">{{ sheet.initials }}</span>
+          <div style="flex: 1; min-width: 0">
+            <h2 id="sheet-title" style="margin: 0; font-size: 20px; font-weight: 500">{{ sheet.name }}</h2>
+            <p style="margin: 2px 0 0; font-size: 13px; color: #5F5E5A">{{ sheet.title }}</p>
+          </div>
+        </div>
+        <sc-if value="{{ sheet.note }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 14px 0 0; padding: 10px 14px; border-radius: 16px; background: #F7F6F2; font-size: 14px">{{ sheet.note }}</p>
+        </sc-if>
+        <p style="margin: 18px 0 8px; font-size: 13px">Level</p>
+        <div role="radiogroup" aria-label="Level" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #EFEDE6">
+          <sc-for list="{{ sheet.levels }}" as="lv" hint-placeholder-count="3">
+            <button type="button" role="radio" class="seg" aria-checked="{{ lv.checked }}" disabled="{{ lv.disabled }}" onClick="{{ lv.pick }}" style="background: {{ lv.bg }}; color: {{ lv.fg }}">{{ lv.label }}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ sheet.showBoss }}" hint-placeholder-val="{{ true }}">
+          <label style="display: block; margin-top: 16px">
+            <span style="display: block; margin-bottom: 8px; font-size: 13px">Reports to</span>
+            <select value="{{ sheet.boss }}" onChange="{{ sheet.onBoss }}" disabled="{{ sheet.readOnly }}">
+              <sc-for list="{{ sheet.bosses }}" as="m" hint-placeholder-count="3">
+                <option value="{{ m.id }}">{{ m.label }}</option>
+              </sc-for>
+            </select>
+          </label>
+        </sc-if>
+        <p style="margin: 16px 0 8px; font-size: 13px">Departments</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ sheet.depts }}" as="d" hint-placeholder-count="3">
+            <button type="button" class="chipbtn" aria-pressed="{{ d.on }}" disabled="{{ d.disabled }}" onClick="{{ d.toggle }}" style="border: {{ d.border }}; background: {{ d.bg }}; color: {{ d.fg }}">{{ d.label }}</button>
+          </sc-for>
+        </div>
+        <button type="button" class="btn" onClick="{{ sheet.close }}" style="width: 100%; margin-top: 22px; background: #393939; color: #FFFFFF">Done</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const people = [
+      { id: 'nit', name: 'Nit Gami', initials: 'NG', title: 'Founder', level: 'top', reportsTo: null, owner: true, depts: ['Operations', 'Accounts'] },
+      { id: 'ravi', name: 'Ravi Kumar', initials: 'RK', title: 'Operations manager', level: 'middle', reportsTo: 'nit', depts: ['Operations'] },
+      { id: 'asha', name: 'Asha Patel', initials: 'AP', title: 'Shift lead', level: 'lower', reportsTo: 'ravi', depts: ['Operations'] },
+      { id: 'kiran', name: 'Kiran Rao', initials: 'KR', title: 'Team leader', level: 'lower', reportsTo: 'ravi', depts: ['Operations'] },
+      { id: 'manoj', name: 'Manoj Iyer', initials: 'MI', title: 'Store supervisor', level: 'lower', reportsTo: 'ravi', depts: ['Operations', 'Sales'] },
+      { id: 'meera', name: 'Meera Shah', initials: 'MS', title: 'Director', level: 'top', reportsTo: null, depts: ['Sales', 'Accounts'] },
+      { id: 'priya', name: 'Priya Nair', initials: 'PN', title: 'Sales manager', level: 'middle', reportsTo: 'meera', depts: ['Sales'] },
+      { id: 'esha', name: 'Esha Desai', initials: 'ED', title: 'Sales lead', level: 'lower', reportsTo: 'priya', depts: ['Sales'] }
+    ];
+    this.state = { base: people, draft: people, open: 'ravi' };
+  }
+  rank(l) { return { top: 3, middle: 2, lower: 1 }[l]; }
+  tag(l) { return { top: ['Top', '#E6F1FB', '#0C447C'], middle: ['Middle', '#EAF3DE', '#27500A'], lower: ['Lower', '#FAEEDA', '#633806'] }[l]; }
+  first(n) { return n.split(' ')[0]; }
+  find(list, id) { return list.find((x) => x.id === id); }
+  bossFor(p, level, list) {
+    if (level === 'top') return null;
+    let b = p.reportsTo ? this.find(list, p.reportsTo) : null;
+    while (b) { if (this.rank(b.level) > this.rank(level)) return b.id; b = b.reportsTo ? this.find(list, b.reportsTo) : null; }
+    const any = list.filter((m) => m.id !== p.id && this.rank(m.level) > this.rank(level)).sort((a, c) => this.rank(a.level) - this.rank(c.level))[0];
+    return any ? any.id : null;
+  }
+  renderVals() {
+    const { base, draft, open } = this.state;
+    const changed = (p) => { const b = this.find(base, p.id); return b.level !== p.level || b.reportsTo !== p.reportsTo || b.depts.join() !== p.depts.join(); };
+    const depth = (p) => { let d = 0, b = p.reportsTo ? this.find(draft, p.reportsTo) : null; while (b) { d++; b = b.reportsTo ? this.find(draft, b.reportsTo) : null; } return d; };
+    const ordered = [];
+    const walk = (p) => { ordered.push(p); draft.filter((r) => r.reportsTo === p.id).forEach(walk); };
+    draft.filter((p) => !p.reportsTo).sort((a, b) => (b.owner ? 1 : 0) - (a.owner ? 1 : 0)).forEach(walk);
+    const update = (id, fn) => this.setState({ draft: this.state.draft.map((x) => (x.id === id ? fn(x) : x)) });
+    const n = draft.filter(changed).length;
+    const sp = open ? this.find(draft, open) : null;
+    let sheet = { open: false };
+    if (sp) {
+      const ro = !!sp.owner;
+      sheet = {
+        open: true, name: sp.name, initials: sp.initials, title: sp.title, readOnly: ro,
+        note: ro ? 'The owner always stays in Top management.' : '',
+        levels: ['top', 'middle', 'lower'].map((l) => {
+          const on = sp.level === l;
+          return {
+            label: this.tag(l)[0], checked: on, disabled: ro, bg: on ? '#393939' : 'transparent', fg: on ? '#FFFFFF' : '#393939',
+            pick: () => {
+              if (on) return;
+              const list = this.state.draft;
+              let next = list.map((x) => (x.id === sp.id ? Object.assign({}, x, { level: l, reportsTo: this.bossFor(sp, l, list) }) : x));
+              next = next.map((r) => (r.reportsTo === sp.id && this.rank(r.level) >= this.rank(l) ? Object.assign({}, r, { reportsTo: this.bossFor(Object.assign({}, r, { reportsTo: sp.reportsTo }), r.level, next.filter((m) => m.id !== sp.id)) }) : r));
+              this.setState({ draft: next });
+            }
+          };
+        }),
+        showBoss: sp.level !== 'top',
+        boss: sp.reportsTo || '',
+        bosses: draft.filter((m) => m.id !== sp.id && this.rank(m.level) > this.rank(sp.level)).map((m) => ({ id: m.id, label: m.name + ' · ' + this.tag(m.level)[0] })),
+        onBoss: (e) => update(sp.id, (x) => Object.assign({}, x, { reportsTo: e.target.value })),
+        depts: ['Operations', 'Sales', 'Accounts'].map((d) => {
+          const on = sp.depts.includes(d);
+          return { label: d, on, disabled: ro, border: on ? '0' : '1px solid #E5E3DC', bg: on ? '#393939' : '#FFFFFF', fg: on ? '#FFFFFF' : '#393939', toggle: () => update(sp.id, (x) => Object.assign({}, x, { depts: on ? x.depts.filter((y) => y !== d) : x.depts.concat(d) })) };
+        }),
+        close: () => this.setState({ open: null })
+      };
+    }
+    return {
+      rows: ordered.map((p) => {
+        const d = depth(p);
+        const boss = p.reportsTo ? this.find(draft, p.reportsTo) : null;
+        const [level, tagBg, tagFg] = this.tag(p.level);
+        return {
+          name: p.name, initials: p.initials, level, tagBg, tagFg, changed: changed(p),
+          indent: d * 18,
+          branch: d ? '1.5px solid #E5E3DC' : '0 solid transparent',
+          pad: d ? 10 : 0,
+          line: p.title + (boss ? ' · Reports to ' + this.first(boss.name) : ''),
+          label: p.name + ', ' + level + ' management' + (boss ? ', reports to ' + boss.name : '') + '. Change',
+          open: () => this.setState({ open: p.id })
+        };
+      }),
+      bar: {
+        open: n > 0 && !sp,
+        text: n === 1 ? '1 change' : n + ' changes',
+        apply: () => this.setState({ base: this.state.draft }),
+        discard: () => this.setState({ draft: this.state.base })
+      },
+      sheet
+    };
+  }
+}
+</script>
+</body>
+</html>

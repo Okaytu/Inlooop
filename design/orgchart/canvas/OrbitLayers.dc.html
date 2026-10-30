@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Org chart, your own layers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.face{position:absolute;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:999px;background:#FFFFFF;font:inherit;font-size:14px;color:#393939;cursor:grab}
+.face.locked{cursor:default}
+.face:focus-visible,.btn:focus-visible,.icon:focus-visible,input:focus-visible,select:focus-visible{outline:1px solid #5F5E5A;outline-offset:3px}
+.name{position:absolute;transform:translateX(-50%);padding:1px 8px;border-radius:999px;background:rgba(255,255,255,0.94);font-size:12px;white-space:nowrap;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.btn{height:36px;padding:0 14px;border:0;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.pick{height:34px;padding:0 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.pick:focus-visible{outline:1px solid #5F5E5A;outline-offset:2px}
+.icon{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:999px;background:transparent;color:#5F5E5A;font:inherit;cursor:pointer}
+.icon:hover{background:#F7F6F2;color:#393939}
+.icon:disabled{opacity:.35;cursor:default}
+.panel{box-sizing:border-box;padding:18px;border-radius:24px;background:rgba(255,255,255,0.9);box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 24px rgba(0,0,0,.06)}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 1000px; box-sizing: border-box; padding: 28px 36px; font-family: 'Urbanist', system-ui, sans-serif; color: #393939; background: linear-gradient(180deg, #D9D9D9, #BDBDBD)">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px">
+    <h1 style="margin: 0; font-size: 24px; font-weight: 500">Org chart</h1>
+    <p style="margin: 0; font-size: 14px">Drag new people from the tray onto a ring. Add your own layers on the left.</p>
+  </div>
+  <div style="display: flex; gap: 16px; height: 900px">
+    <aside style="width: 360px; flex: none; display: flex; flex-direction: column; gap: 14px">
+      <section class="panel" aria-labelledby="layers-title">
+        <h2 id="layers-title" style="margin: 0 0 4px; font-size: 17px; font-weight: 500">Layers</h2>
+        <p style="margin: 0 0 10px; font-size: 13px; color: #5F5E5A">From the middle out. People report to someone in a layer nearer the middle.</p>
+        <ol style="list-style: none; margin: 0; padding: 0">
+          <sc-for list="{{ layerRows }}" as="l" hint-placeholder-count="3">
+            <li style="display: flex; align-items: center; gap: 8px; min-height: 44px; border-top: 1px solid #E5E3DC">
+              <span aria-hidden="true" style="width: 14px; height: 14px; flex: none; border-radius: 999px; background: {{ l.bg }}; box-shadow: inset 0 0 0 2px {{ l.ink }}"></span>
+              <input type="text" value="{{ l.name }}" onChange="{{ l.rename }}" aria-label="{{ l.renameLabel }}" style="flex: 1; min-width: 0; height: 34px; padding: 0 8px; border: 1px solid transparent; border-radius: 10px; background: transparent; font: inherit; font-size: 15px; color: #393939">
+              <span style="font-size: 13px; color: #5F5E5A; min-width: 22px; text-align: right">{{ l.count }}</span>
+              <button type="button" class="icon" aria-label="{{ l.upLabel }}" disabled="{{ l.first }}" onClick="{{ l.up }}">↑</button>
+              <button type="button" class="icon" aria-label="{{ l.downLabel }}" disabled="{{ l.last }}" onClick="{{ l.down }}">↓</button>
+              <button type="button" class="icon" aria-label="{{ l.removeLabel }}" title="{{ l.removeHint }}" disabled="{{ l.locked }}" onClick="{{ l.remove }}">✕</button>
+            </li>
+          </sc-for>
+        </ol>
+        <form onSubmit="{{ addLayer }}" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #E5E3DC; display: flex; flex-direction: column; gap: 8px">
+          <label style="display: block">
+            <span style="display: block; margin-bottom: 6px; font-size: 13px">New layer</span>
+            <input type="text" value="{{ newName }}" onChange="{{ typeName }}" placeholder="For example, Supervisors" style="width: 100%; box-sizing: border-box; height: 42px; padding: 0 14px; border-radius: 14px; border: 1px solid #E5E3DC; background: #F7F6F2; font: inherit; font-size: 15px; color: #393939">
+          </label>
+          <div role="radiogroup" aria-label="Goes after">
+            <span style="display: block; margin-bottom: 6px; font-size: 13px">Goes after</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px">
+              <sc-for list="{{ afterOptions }}" as="o" hint-placeholder-count="3">
+                <button type="button" role="radio" class="pick" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="border: {{ o.border }}; background: {{ o.bg }}; color: {{ o.fg }}">{{ o.name }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <button type="submit" class="btn" style="align-self: flex-start; background: #393939; color: #FFFFFF">Add layer</button>
+        </form>
+      </section>
+      <section class="panel">
+        <h2 style="margin: 0 0 8px; font-size: 17px; font-weight: 500">Placing people</h2>
+        <p style="margin: 0 0 6px; font-size: 14px">A face stays exactly where you drop it, and reports to the nearest leader in the layer just inside.</p>
+        <p style="margin: 0 0 6px; font-size: 14px">Drag a face to another ring to move them, or back to the tray to unplace them.</p>
+        <p style="margin: 0; font-size: 14px; color: #5F5E5A">{{ status }}</p>
+      </section>
+    </aside>
+
+    <section aria-label="Org chart" onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" onDrop="{{ onDrop }}" style="position: relative; flex: 1; border-radius: 28px; background: rgba(255,255,255,0.4); overflow: hidden">
+      <sc-for list="{{ discs }}" as="d" hint-placeholder-count="3">
+        <div aria-hidden="true" style="position: absolute; left: {{ d.x }}px; top: {{ d.y }}px; width: {{ d.size }}px; height: {{ d.size }}px; border-radius: 999px; background: {{ d.bg }}; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.85); outline: {{ d.outline }}; outline-offset: -4px"></div>
+      </sc-for>
+      <sc-for list="{{ ringLabels }}" as="l" hint-placeholder-count="3">
+        <p style="position: absolute; left: {{ cx }}px; top: {{ l.y }}px; transform: translateX(-50%); margin: 0; font-size: 12px; font-weight: 500; color: {{ l.ink }}; pointer-events: none; white-space: nowrap">{{ l.text }}</p>
+      </sc-for>
+      <sc-for list="{{ lines }}" as="ln" hint-placeholder-count="8">
+        <div aria-hidden="true" style="position: absolute; pointer-events: none; left: {{ ln.x }}px; top: {{ ln.y }}px; width: {{ ln.len }}px; height: 0; border-top: 1.5px solid rgba(57,57,57,0.25); transform-origin: 0 0; transform: rotate({{ ln.deg }}deg)"></div>
+      </sc-for>
+      <sc-for list="{{ placed }}" as="p" hint-placeholder-count="8">
+        <div>
+          <button type="button" class="{{ p.cls }}" draggable="{{ p.movable }}" onDragStart="{{ p.onDragStart }}" onDragEnd="{{ p.onDragEnd }}" aria-label="{{ p.label }}" title="{{ p.label }}" style="left: {{ p.fx }}px; top: {{ p.fy }}px; opacity: {{ p.opacity }}; box-shadow: 0 0 0 3px {{ p.ring }}, 0 8px 18px rgba(0,0,0,.12)">{{ p.initials }}</button>
+          <span class="name" style="left: {{ p.cx }}px; top: {{ p.ny }}px">{{ p.first }}</span>
+        </div>
+      </sc-for>
+
+      <div style="position: absolute; left: 16px; right: 16px; bottom: 16px; height: 96px; box-sizing: border-box; display: flex; align-items: center; gap: 18px; padding: 0 20px; border-radius: 22px; background: {{ tray.bg }}; box-shadow: inset 0 0 0 1px #E5E3DC; outline: {{ tray.outline }}; outline-offset: -4px">
+        <div style="flex: none; width: 150px">
+          <p style="margin: 0; font-size: 15px; font-weight: 500">Not placed yet</p>
+          <p style="margin: 2px 0 0; font-size: 13px; color: #5F5E5A">{{ tray.count }}</p>
+        </div>
+        <sc-for list="{{ tray.people }}" as="p" hint-placeholder-count="4">
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+            <button type="button" class="face" draggable="true" onDragStart="{{ p.onDragStart }}" onDragEnd="{{ p.onDragEnd }}" aria-label="{{ p.label }}" title="{{ p.label }}" style="position: static; box-shadow: 0 0 0 2px #B4B2A9, 0 6px 14px rgba(0,0,0,.1); opacity: {{ p.opacity }}">{{ p.initials }}</button>
+            <span style="font-size: 12px">{{ p.first }}</span>
+          </span>
+        </sc-for>
+        <sc-if value="{{ tray.empty }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; font-size: 14px; color: #5F5E5A">Everyone is placed. New people you invite wait here.</p>
+        </sc-if>
+      </div>
+    </section>
+  </div>
+  <sc-if value="{{ toast.open }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 18px; border-radius: 999px; background: #393939; color: #FFFFFF; font-size: 15px; white-space: nowrap; box-shadow: 0 14px 40px rgba(0,0,0,.2)">
+      {{ toast.text }}
+      <button type="button" class="btn" onClick="{{ toast.undo }}" style="background: rgba(255,255,255,0.14); color: #FFFFFF">Undo</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      layers: [
+        { id: 'top', name: 'Top management', builtin: true },
+        { id: 'middle', name: 'Middle management', builtin: true },
+        { id: 'sup', name: 'Supervisors' },
+        { id: 'lower', name: 'Lower management', builtin: true }
+      ],
+      people: [
+        { id: 'nit', name: 'Nit Gami', initials: 'NG', layer: 'top', boss: null, owner: true },
+        { id: 'meera', name: 'Meera Shah', initials: 'MS', layer: 'top', boss: null },
+        { id: 'ravi', name: 'Ravi Kumar', initials: 'RK', layer: 'middle', boss: 'nit' },
+        { id: 'priya', name: 'Priya Nair', initials: 'PN', layer: 'middle', boss: 'meera' },
+        { id: 'manoj', name: 'Manoj Iyer', initials: 'MI', layer: 'sup', boss: 'ravi' },
+        { id: 'asha', name: 'Asha Patel', initials: 'AP', layer: 'lower', boss: 'manoj' },
+        { id: 'kiran', name: 'Kiran Rao', initials: 'KR', layer: 'lower', boss: 'manoj' },
+        { id: 'esha', name: 'Esha Desai', initials: 'ED', layer: 'lower', boss: 'priya' },
+        { id: 'deepa', name: 'Deepa Rao', initials: 'DR', layer: null, boss: null },
+        { id: 'sahil', name: 'Sahil Khan', initials: 'SK', layer: null, boss: null },
+        { id: 'tara', name: 'Tara Bose', initials: 'TB', layer: null, boss: null },
+        { id: 'vivek', name: 'Vivek Jain', initials: 'VJ', layer: null, boss: null }
+      ],
+      drag: null, over: null, newName: '', after: 'middle', toast: null, undo: null
+    };
+  }
+  // The orbit for these layers: each layer a ring, teams in their leader's slice.
+  geo(people, layers) {
+    const CX = 496, CY = 392, OUT = 372, IN = 112, n = layers.length;
+    const edge = layers.map((_, i) => (n === 1 ? OUT : IN + ((OUT - IN) * i) / (n - 1)));
+    const ring = edge.map((e, i) => (i === 0 ? e * 0.55 : (edge[i - 1] + e) / 2));
+    const idx = (p) => layers.findIndex((l) => l.id === p.layer);
+    const on = people.filter((p) => p.layer && idx(p) >= 0);
+    const kids = (id) => on.filter((p) => p.boss === id);
+    const pos = {};
+    let cursor = 0;
+    const place = (p) => { const ch = kids(p.id); if (!ch.length) { pos[p.id] = cursor + 0.5; cursor += 1; return; } const s = cursor; ch.forEach(place); pos[p.id] = (s + cursor) / 2; };
+    on.filter((p) => !p.boss || !on.some((m) => m.id === p.boss)).sort((a, b) => (b.owner ? 1 : 0) - (a.owner ? 1 : 0)).forEach(place);
+    const angle = (p) => (p.angle != null ? p.angle : -90 + (pos[p.id] / Math.max(cursor, 1)) * 360);
+    const at = (p) => { const a = angle(p) * Math.PI / 180; return { x: CX + ring[idx(p)] * Math.cos(a), y: CY + ring[idx(p)] * Math.sin(a) }; };
+    return { CX, CY, edge, ring, idx, on, angle, at };
+  }
+  fill(i, n, id) {
+    if (id === 'top') return ['#E6F1FB', '#0C447C'];
+    if (id === 'middle') return ['rgba(234,243,222,0.98)', '#27500A'];
+    if (id === 'lower') return ['rgba(250,238,218,0.95)', '#633806'];
+    return [i % 2 ? '#F7F6F2' : '#EFEDE6', '#393939'];
+  }
+  // Put p exactly where it was dropped on layer li (or back in the tray with li = -1); everyone else
+  // stays put. Their manager: the nearest face in the nearest non-empty layer inside. Anyone they led
+  // who'd now be level with or inside them goes to the nearest face inside them instead.
+  place(id, li, dropAngle) {
+    const { people, layers } = this.state;
+    const g = this.geo(people, layers);
+    const p = people.find((x) => x.id === id);
+    if (!p || p.owner) return this.setState({ drag: null, over: null });
+    const layer = li >= 0 ? layers[li].id : null;
+    if (!layer && !p.layer) return this.setState({ drag: null, over: null });
+    let next = people.map((x) => (x.layer && g.idx(x) >= 0 ? Object.assign({}, x, { angle: g.angle(x) }) : x));
+    const at = (x) => layers.findIndex((l) => l.id === x.layer);
+    const gap = (a, b) => Math.abs((((a - b) % 360) + 540) % 360 - 180);
+    const nearest = (k0, a, avoid) => {
+      for (let k = k0 - 1; k >= 0; k--) {
+        const c = next.filter((m) => m.id !== avoid && m.layer && at(m) === k).sort((x, y) => gap(x.angle, a) - gap(y.angle, a));
+        if (c.length) return c[0].id;
+      }
+      return null;
+    };
+    const boss = li > 0 ? nearest(li, dropAngle, id) : null;
+    next = next.map((x) => (x.id === id ? Object.assign({}, x, { layer, boss, angle: layer ? dropAngle : null }) : x));
+    next = next.map((r) => (r.boss === id && r.layer && (li < 0 || at(r) <= li) ? Object.assign({}, r, { boss: nearest(at(r), r.angle, id) }) : r));
+    const bossName = boss ? people.find((m) => m.id === boss).name.split(' ')[0] : null;
+    this.setState({
+      people: next, undo: { people, layers }, drag: null, over: null,
+      toast: layer ? p.name.split(' ')[0] + ' placed in ' + layers[li].name + (bossName ? ', reporting to ' + bossName : '') + '.' : p.name.split(' ')[0] + ' is back in the tray.'
+    });
+  }
+  renderVals() {
+    const { people, layers, drag, over, newName, after, toast } = this.state;
+    const g = this.geo(people, layers);
+    const n = layers.length;
+    const W = 992;
+    const hit = (e) => {
+      const r = e.currentTarget.getBoundingClientRect(), k = r.width / W;
+      const x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+      if (y > r.height / k - 116) return { li: -1, a: 0, tray: true };
+      const d = Math.hypot(x - g.CX, y - g.CY), a = Math.atan2(y - g.CY, x - g.CX) * 180 / Math.PI;
+      const li = g.edge.findIndex((e2) => d <= e2);
+      return { li, a, tray: false };
+    };
+    const discs = layers.map((l, i) => i).reverse().map((i) => {
+      const [bg, ink] = this.fill(i, n, layers[i].id), e = g.edge[i];
+      return { x: g.CX - e, y: g.CY - e, size: 2 * e, bg, outline: over === layers[i].id ? '2px dashed ' + ink : '2px dashed transparent' };
+    });
+    const move = (from, to) => { const L = layers.slice(); const [x] = L.splice(from, 1); L.splice(to, 0, x); this.setState({ layers: L, undo: { people, layers }, toast: x.name + ' moved ' + (to < from ? 'in' : 'out') + '.' }); };
+    const unplaced = people.filter((p) => !p.layer || g.idx(p) < 0);
+    return {
+      cx: g.CX,
+      status: people.length - unplaced.length + ' placed · ' + unplaced.length + ' waiting · ' + n + ' layers',
+      layerRows: layers.map((l, i) => {
+        const [bg, ink] = this.fill(i, n, l.id);
+        const count = people.filter((p) => p.layer === l.id).length;
+        return {
+          name: l.name, bg, ink, count, first: i === 0, last: i === n - 1,
+          locked: l.id === 'top' || count > 0,
+          renameLabel: 'Name of layer ' + (i + 1),
+          upLabel: 'Move ' + l.name + ' one ring in', downLabel: 'Move ' + l.name + ' one ring out',
+          removeLabel: 'Remove ' + l.name,
+          removeHint: l.id === 'top' ? 'The middle layer always stays' : count ? 'Move its people out first' : 'Remove ' + l.name,
+          rename: (e) => this.setState({ layers: layers.map((x) => (x.id === l.id ? Object.assign({}, x, { name: e.target.value }) : x)) }),
+          up: () => (i > 1 ? move(i, i - 1) : this.setState({ toast: 'Top management stays in the middle.' })),
+          down: () => (i > 0 ? move(i, i + 1) : this.setState({ toast: 'Top management stays in the middle.' })),
+          remove: () => this.setState({ layers: layers.filter((x) => x.id !== l.id), undo: { people, layers }, toast: l.name + ' removed.' })
+        };
+      }),
+      newName, typeName: (e) => this.setState({ newName: e.target.value }),
+      afterOptions: layers.map((l) => {
+        const on = after === l.id;
+        return { name: l.name, on, border: on ? '0' : '1px solid #E5E3DC', bg: on ? '#393939' : '#FFFFFF', fg: on ? '#FFFFFF' : '#393939', pick: () => this.setState({ after: l.id }) };
+      }),
+      addLayer: (e) => {
+        e.preventDefault();
+        const name = newName.trim();
+        if (!name) return;
+        const at = layers.findIndex((l) => l.id === after) + 1;
+        const L = layers.slice(); L.splice(at, 0, { id: 'l' + Date.now(), name });
+        this.setState({ layers: L, newName: '', undo: { people, layers }, toast: name + ' added as a new ring. Drag people onto it.' });
+      },
+      discs,
+      ringLabels: layers.map((l, i) => ({ y: g.CY - g.edge[i] + 9, text: l.name, ink: this.fill(i, n, l.id)[1] })),
+      lines: g.on.filter((p) => p.boss && g.on.some((m) => m.id === p.boss)).map((p) => {
+        const a = g.at(people.find((m) => m.id === p.boss)), b = g.at(p), dx = b.x - a.x, dy = b.y - a.y;
+        return { x: Math.round(a.x), y: Math.round(a.y), len: Math.round(Math.hypot(dx, dy)), deg: Math.round(Math.atan2(dy, dx) * 1800 / Math.PI) / 10 };
+      }),
+      placed: g.on.map((p) => {
+        const c = g.at(p), i = g.idx(p);
+        return {
+          initials: p.initials, first: p.name.split(' ')[0], cls: 'face' + (p.owner ? ' locked' : ''), movable: !p.owner,
+          ring: this.fill(i, n, layers[i].id)[1], opacity: drag === p.id ? '0.5' : '1',
+          label: p.name + ', ' + layers[i].name + (p.owner ? ', owner' : '. Drag to move'),
+          fx: Math.round(c.x - 23), fy: Math.round(c.y - 23), cx: Math.round(c.x), ny: Math.round(c.y + 27),
+          onDragStart: (e) => { if (p.owner) return e.preventDefault(); e.dataTransfer.setData('text/plain', p.id); this.setState({ drag: p.id, toast: null }); },
+          onDragEnd: () => this.setState({ drag: null, over: null })
+        };
+      }),
+      tray: {
+        bg: over === 'tray' ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.8)',
+        outline: over === 'tray' ? '2px dashed #393939' : '2px dashed transparent',
+        count: unplaced.length ? unplaced.length + ' waiting to be placed' : 'No one waiting',
+        empty: !unplaced.length,
+        people: unplaced.map((p) => ({
+          initials: p.initials, first: p.name.split(' ')[0], label: p.name + ', not placed yet. Drag onto a ring', opacity: drag === p.id ? '0.5' : '1',
+          onDragStart: (e) => { e.dataTransfer.setData('text/plain', p.id); this.setState({ drag: p.id, toast: null }); },
+          onDragEnd: () => this.setState({ drag: null, over: null })
+        }))
+      },
+      onDragOver: (e) => { if (!this.state.drag) return; e.preventDefault(); const h = hit(e); const o = h.tray ? 'tray' : h.li >= 0 ? layers[h.li].id : null; if (o !== this.state.over) this.setState({ over: o }); },
+      onDragLeave: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) this.setState({ over: null }); },
+      onDrop: (e) => {
+        e.preventDefault();
+        const id = this.state.drag, h = hit(e);
+        if (!id) return;
+        if (h.tray) return this.place(id, -1, 0);
+        if (h.li < 0) return this.setState({ drag: null, over: null });
+        this.place(id, h.li, h.a);
+      },
+      toast: { open: !!toast, text: toast || '', undo: () => { const u = this.state.undo; this.setState(u ? { people: u.people, layers: u.layers, undo: null, toast: null } : { toast: null }); } }
+    };
+  }
+}
+</script>
+</body>
+</html>

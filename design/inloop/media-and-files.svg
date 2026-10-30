@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 430">
+<style>text{font-family:Urbanist,'Segoe UI',system-ui,sans-serif;fill:#393939}.m{fill:#8A8984}</style>
+<rect width="420" height="430" rx="24" fill="#F7F6F2"/>
+<rect x="10" y="10" width="400" height="410" rx="28" fill="#FFFFFF" stroke="#E5E3DC"/>
+<text class="m" x="30" y="44" font-size="13">Media tab · 6 items</text>
+<rect x="30" y="56" width="112" height="112" rx="16" fill="#E6F1FB"/>
+<circle cx="62" cy="86" r="10" fill="#85B7EB"/>
+<path d="M30 156 L68 116 L96 142 L112 128 L142 156 Z" fill="#85B7EB"/>
+<rect x="154" y="56" width="112" height="112" rx="16" fill="#FAEEDA"/>
+<circle cx="210" cy="112" r="22" fill="#FFFFFF"/>
+<polygon points="203,100 203,124 223,112" fill="#854F0B"/>
+<rect x="278" y="56" width="112" height="112" rx="16" fill="#EAF3DE"/>
+<circle cx="310" cy="86" r="10" fill="#97C459"/>
+<path d="M278 156 L316 116 L344 142 L360 128 L390 156 Z" fill="#97C459"/>
+<text class="m" x="30" y="204" font-size="13">Files tab · 3 files</text>
+<rect x="30" y="216" width="360" height="56" rx="16" fill="#F7F6F2"/>
+<rect x="42" y="226" width="36" height="36" rx="10" fill="#FCEBEB"/>
+<text x="60" y="248" font-size="11" text-anchor="middle" style="fill:#791F1F">PDF</text>
+<text x="90" y="242" font-size="14">vendor-numbers.pdf</text>
+<text class="m" x="90" y="260" font-size="12">Ravi · 14 Oct</text>
+<circle cx="366" cy="244" r="16" fill="#FFFFFF" stroke="#E5E3DC"/>
+<path d="M366 237 V250 M360 245 L366 251 L372 245" fill="none" stroke="#393939" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="280" width="360" height="56" rx="16" fill="#F7F6F2"/>
+<rect x="42" y="290" width="36" height="36" rx="10" fill="#EAF3DE"/>
+<text x="60" y="312" font-size="11" text-anchor="middle" style="fill:#27500A">XLS</text>
+<text x="90" y="306" font-size="14">q4-budget.xlsx</text>
+<text class="m" x="90" y="324" font-size="12">Priya · 15 Oct</text>
+<circle cx="366" cy="308" r="16" fill="#FFFFFF" stroke="#E5E3DC"/>
+<path d="M366 301 V314 M360 309 L366 315 L372 309" fill="none" stroke="#393939" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="344" width="360" height="56" rx="16" fill="#F7F6F2"/>
+<rect x="42" y="354" width="36" height="36" rx="10" fill="#E6F1FB"/>
+<text x="60" y="376" font-size="11" text-anchor="middle" style="fill:#0C447C">DOC</text>
+<text x="90" y="370" font-size="14">brief-v2.docx</text>
+<text class="m" x="90" y="388" font-size="12">Meera · 16 Oct</text>
+<circle cx="366" cy="372" r="16" fill="#FFFFFF" stroke="#E5E3DC"/>
+<path d="M366 365 V378 M360 373 L366 379 L372 373" fill="none" stroke="#393939" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

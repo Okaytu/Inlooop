@@ -1,0 +1,28 @@
+# The Supabase settings Inlooop relies on. Apply them to a project with
+#   supabase config push --project-ref <ref>
+# Only what is listed here changes; it shows the diff and asks first.
+project_id = "inloop"
+
+[auth]
+# Links in emails are built from this: the live address.
+site_url = "https://app.inlooop.com"
+# People join by invite only.
+enable_signup = false
+minimum_password_length = 8
+
+[auth.email]
+# Invite and reset links work for 24 hours (Supabase's maximum), so a link sent in the
+# morning still works in the evening.
+otp_expiry = 86400
+# 10-digit codes behind each link, so a 24-hour link can't be guessed.
+otp_length = 10
+
+# The invite and reset emails. Supabase accepts custom templates only once the project
+# sends email through your own SMTP (Resend, see README); set that up before pushing these.
+[auth.email.template.invite]
+subject = "You're invited to Inlooop"
+content_path = "./supabase/templates/invite.html"
+
+[auth.email.template.recovery]
+subject = "Reset your Inlooop password"
+content_path = "./supabase/templates/recovery.html"

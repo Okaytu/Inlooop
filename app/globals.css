@@ -1,0 +1,497 @@
+@import "tailwindcss";
+
+/* Design tokens. Values come from design/inloop/*.svg; defaults are cleared so
+   nothing outside this system (colors, radii, shadows, weights) can sneak in. */
+@theme static {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #393939;
+  --color-ink-2: #5f5e5a;
+  --color-muted: #8a8984;
+  --color-line: #e5e3dc;
+  --color-line-strong: #b4b2a9;
+  --color-field: #f7f6f2;
+  --color-tray: #efede6;
+  --color-bubble: #f1efe8;
+
+  --color-blue: #1c7bb8;
+  --color-blue-light: #6cb8ec; /* seen ticks on dark message bubbles (the owner, 27 Oct); the same in Night */
+  --color-pink: #ff9b99;
+  --color-yellow: #f4be50;
+  --color-green: #5fc454;
+
+  --color-green-tint: #eaf3de;
+  --color-green-label: #3b6d11;
+  --color-green-strong: #27500a;
+  --color-pink-tint: #fcebeb;
+  --color-pink-label: #a32d2d;
+  --color-pink-strong: #791f1f;
+  --color-blue-tint: #e6f1fb;
+  --color-blue-label: #185fa5;
+  --color-blue-strong: #0c447c;
+  --color-yellow-tint: #faeeda;
+  --color-yellow-label: #854f0b;
+  --color-yellow-strong: #633806;
+
+  --color-canvas-top: #d9d9d9;
+  --color-canvas-bottom: #bdbdbd;
+
+  --text-*: initial;
+  --text-11: 11px;
+  --text-11--line-height: 1.3;
+  --text-12: 12px;
+  --text-12--line-height: 1.35;
+  --text-13: 13px;
+  --text-13--line-height: 1.4;
+  --text-14: 14px;
+  --text-14--line-height: 1.4;
+  --text-15: 15px;
+  --text-15--line-height: 1.5;
+  --text-16: 16px;
+  --text-16--line-height: 1.4;
+  --text-18: 18px;
+  --text-18--line-height: 1.25;
+  --text-22: 22px;
+  --text-22--line-height: 1.2;
+  --text-24: 24px;
+  --text-24--line-height: 1.2;
+  --text-32: 32px;
+  --text-32--line-height: 1.1;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+
+  --radius-*: initial;
+  --radius-icon: 10px;
+  --radius-field: 16px;
+  --radius-bubble: 18px;
+  --radius-card: 20px;
+  --radius-composer: 22px;
+  --radius-tile: 24px;
+  --radius-panel: 28px;
+
+  /* Tailwind writes these values into the shadow utilities, so Night swaps the colours through
+     the variables (unset in Day, which gets the fallbacks). */
+  --shadow-*: initial;
+  --shadow-solid: 0 1px 2px var(--solid-near, rgb(57 57 57 / 0.04)), 0 10px 30px -12px var(--solid-far, rgb(57 57 57 / 0.16));
+  --shadow-lift: 0 2px 4px var(--lift-near, rgb(57 57 57 / 0.05)), 0 18px 40px -12px var(--lift-far, rgb(57 57 57 / 0.26));
+  --shadow-glass: inset 0 0 0 1px var(--glass-edge, rgb(255 255 255 / 0.35)), 0 16px 48px -16px var(--glass-far, rgb(57 57 57 / 0.22));
+
+  --blur-*: initial;
+  --blur-glass: 20px;
+  --blur-soft: 4px; /* page behind the open sidebar */
+}
+
+@theme inline {
+  --font-sans: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Night: the same roles, dark. Used when <html data-theme="night">, and in Auto (no data-theme)
+   while the phone is in dark mode; lib/appearance.ts and app/layout.tsx set the attribute.
+   "white" is the surface role: cards in Day, #262523 at night, and also the text on ink, blue and
+   pink-label fills, which turn light at night. Tints go dark with lighter labels. Every text pair
+   is at least 4.5:1 (checked 18 Oct); recheck when changing a value. The class also works on its
+   own, to show one part of the page in Night. */
+@utility night-tokens {
+  color-scheme: dark;
+  --color-white: #262523;
+  --color-ink: #edece8;
+  --color-ink-2: #bab8b0;
+  --color-muted: #9a9890;
+  --color-line: #3a3936;
+  --color-line-strong: #75736d;
+  --color-field: #2c2b29;
+  --color-tray: #33322f;
+  --color-bubble: #302f2c;
+
+  --color-blue: #4a9edb;
+
+  --color-green-tint: #24371a;
+  --color-green-label: #97c459;
+  --color-green-strong: #c0dd97;
+  --color-pink-tint: #45201f;
+  --color-pink-label: #f09595;
+  --color-pink-strong: #f7c1c1;
+  --color-blue-tint: #173049;
+  --color-blue-label: #85b7eb;
+  --color-blue-strong: #bfddf7;
+  --color-yellow-tint: #3d2b13;
+  --color-yellow-label: #ef9f27;
+  --color-yellow-strong: #fac775;
+
+  --color-canvas-top: #22211f;
+  --color-canvas-bottom: #171614;
+
+  --glass: rgb(38 37 35 / 0.55);
+  --glass-edge: rgb(255 255 255 / 0.06);
+  --glass-far: rgb(0 0 0 / 0.55);
+  --solid-near: rgb(0 0 0 / 0.3);
+  --solid-far: rgb(0 0 0 / 0.55);
+  --lift-near: rgb(0 0 0 / 0.35);
+  --lift-far: rgb(0 0 0 / 0.7);
+}
+
+/* The org chart when it has the screen to itself (components/OrgOrbit.tsx): `fullscreen:` for the panel
+   that fills the screen, `in-fullscreen:` for anything inside it. */
+@custom-variant fullscreen (&:fullscreen);
+@custom-variant in-fullscreen (:fullscreen &);
+
+/* `night:` for the few things a token can't carry (the scrims behind panels and dialogs). */
+@custom-variant night {
+  :root[data-theme="night"] & {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) & {
+      @slot;
+    }
+  }
+}
+
+/* Floating chrome: top bar, sidebar, composer. */
+@utility glass {
+  background-color: var(--glass, rgb(255 255 255 / 0.4));
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.3);
+  backdrop-filter: blur(var(--blur-glass)) saturate(1.3);
+  box-shadow: var(--shadow-glass);
+}
+/* The glass's white, edge and shadow without its blur, for surfaces that grow very tall (the board's
+   columns): Safari keeps a blurred surface as one picture, and stopped drawing one thousands of pixels
+   tall partway down (the owner's board, 29 Oct). Over the canvas's soft gradient the blur showed nothing. */
+@utility glass-flat {
+  background-color: var(--glass, rgb(255 255 255 / 0.4));
+  box-shadow: var(--shadow-glass);
+}
+
+/* The task panel's frosted white made opaque. On phones the panel fills the screen, so nothing
+   behind it may show through (and phones skip the cost of a full-screen blur). */
+@utility bg-frosted {
+  --frost: color-mix(in srgb, var(--color-white) 80%, transparent);
+  background-image:
+    linear-gradient(var(--frost), var(--frost)),
+    linear-gradient(to bottom, var(--color-canvas-top), var(--color-canvas-bottom));
+}
+
+/* The canvas again, on chrome that the page scrolls under (the fade behind the top bar), so nothing
+   shows above the bar: the grain and gradient of body::before, the gradient sized to the screen so
+   it lines up with the canvas around it (the bar is fixed at the top, where both start). */
+@utility bg-canvas {
+  background:
+    var(--grain),
+    linear-gradient(180deg, var(--color-canvas-top), var(--color-canvas-bottom)) 0 0 / 100% 100vh no-repeat;
+}
+
+/* Cards, tiles and pills: gentle lift on hover, slight press. Pair with a shadow-* utility. */
+@utility lift {
+  transition:
+    transform 200ms ease-out,
+    box-shadow 200ms ease-out;
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px) scale(1.01);
+      --tw-shadow: var(--shadow-lift);
+    }
+  }
+  &:active {
+    transform: scale(0.98);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+/* Small controls: press only. */
+@utility press {
+  transition: transform 150ms ease-out;
+  &:active {
+    transform: scale(0.95);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+/* Button shape and default size (the `button` styles in components/ui.tsx). In the components
+   layer so a caller's smaller size wins: among utilities, h-10 would beat h-9 whatever the order. */
+@layer components {
+  .btn {
+    @apply inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full px-5 text-15 shadow-solid;
+  }
+}
+
+/* Signature edge (ProgressEdge in components/ui.tsx). Hidden at rest; while something saves or
+   sends, the colors fill along the card's bottom border with a glow, turn green, then fade.
+   The wrap reaches 24px below the card so the glow can spill out, and its mask fades the
+   line's ends as they curve up the corners. */
+@layer components {
+  .edge-wrap {
+    position: absolute;
+    inset: 0 0 -24px 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 450ms ease-out;
+    -webkit-mask-image: linear-gradient(to top, #000 0, #000 32px, transparent calc(22px + var(--r)));
+    mask-image: linear-gradient(to top, #000 0, #000 32px, transparent calc(22px + var(--r)));
+  }
+  .edge-wrap[data-phase="running"],
+  .edge-wrap[data-phase="done"] {
+    opacity: 1;
+  }
+  .edge {
+    position: absolute;
+    inset: 0 0 24px 0;
+    border-radius: var(--r);
+    padding: 3px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  .edge-spectrum {
+    background: linear-gradient(90deg, var(--color-blue) 0%, var(--color-pink) 35%, var(--color-yellow) 65%, var(--color-green) 100%);
+  }
+  .edge-track {
+    opacity: 0.3;
+  }
+  .edge-fill {
+    clip-path: inset(0 100% 0 0);
+  }
+  .edge-wrap:not([data-phase="idle"]) .edge-fill {
+    animation: edge-reveal var(--edge-fill) cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  .edge-halo {
+    position: absolute;
+    inset: 0;
+    filter: blur(8px);
+    opacity: 0.9;
+  }
+  .edge-ok {
+    background: var(--color-green);
+    opacity: 0;
+  }
+  .edge-wrap:is([data-phase="done"], [data-phase="leaving"]) .edge-ok {
+    animation: edge-ok 400ms ease-out forwards;
+  }
+  .edge-wrap:is([data-phase="done"], [data-phase="leaving"]) .edge-halo {
+    animation: edge-fade 900ms ease-out 200ms forwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .edge-wrap {
+      transition: none;
+    }
+    .edge-wrap:not([data-phase="idle"]) .edge-fill {
+      animation: none;
+      clip-path: inset(0 0 0 0);
+    }
+    .edge-wrap:is([data-phase="done"], [data-phase="leaving"]) .edge-ok {
+      animation: none;
+      opacity: 1;
+    }
+    .edge-wrap:is([data-phase="done"], [data-phase="leaving"]) .edge-halo {
+      animation: none;
+      opacity: 0;
+    }
+  }
+}
+
+/* The page passing under the top bar (TopBar, on bg-canvas): opaque above the bar, so no text shows
+   there, then thinning out to nothing by the bar's bottom edge, so text glides under the glass with
+   no hard line. Eased stops, so the fade has no visible band. */
+@utility bar-fade {
+  --bar-fade: linear-gradient(
+    #000 0,
+    #000 12px,
+    rgb(0 0 0 / 0.97) 35%,
+    rgb(0 0 0 / 0.84) 55%,
+    rgb(0 0 0 / 0.56) 72%,
+    rgb(0 0 0 / 0.24) 88%,
+    transparent
+  );
+  -webkit-mask-image: var(--bar-fade);
+  mask-image: var(--bar-fade);
+}
+
+/* The top bar coming back after scrolling (TopBar): a light in the signature edge's four accents
+   sweeps once round the bar's edge, a thin line on the glass and a soft halo behind it, then fades.
+   Only transform and opacity animate (a spinning conic square, clipped to the bar's outline), so it
+   stays on the compositor. None with reduced motion. */
+@layer components {
+  .bar-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    animation: bar-glow 1.6s cubic-bezier(0.33, 1, 0.68, 1) both;
+  }
+  /* The outline: a ring of the bar's shape (the content box cut out of the padding box). */
+  .bar-glow > span {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 9999px; /* the bar's pill (rounded-full) */
+    padding: 1.5px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .bar-glow > span > span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 110%;
+    aspect-ratio: 1;
+    background: conic-gradient(var(--color-blue), var(--color-pink), var(--color-yellow), var(--color-green), var(--color-blue));
+    animation: bar-glow-sweep 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  /* The halo: a wider ring, blurred so it spills both ways of the edge. */
+  .bar-glow-halo {
+    filter: blur(12px);
+  }
+  .bar-glow-halo > span {
+    padding: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar-glow {
+      display: none;
+    }
+  }
+}
+@keyframes bar-glow {
+  18% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes bar-glow-sweep {
+  from {
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(270deg);
+  }
+}
+
+/* The logo while a page loads (app/(app)/loading.tsx): a slow breath, so a long wait doesn't look
+   frozen. motion-safe only, so it holds still for anyone who asks for less motion. */
+@utility animate-breathe {
+  animation: breathe 2.4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes edge-reveal {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes edge-ok {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes edge-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* The canvas's faint grain (body::before and bg-canvas). */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+  }
+  :root[data-theme="night"] {
+    @apply night-tokens;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      @apply night-tokens;
+    }
+  }
+
+  /* The top bar floats over the page (TopBar: fixed, so it takes no room). --bar-space is how far
+     down it reaches (its 12/16px margin plus 64/76px height); a page with the bar starts below it
+     and scrolls up under it. --bar-w is its width inside the page's padded 1440px frame: the full
+     width on phones and tablets, from 1024px about 60% of the page, centred (never under 720px, so
+     search keeps its room; capped at 60% of the 1392px page). Anything lined up with the bar (Back
+     under the photo) can use w-(--bar-w) mx-auto in the same frame. */
+  :root {
+    --bar-space: 76px;
+    --bar-w: 100%;
+  }
+  @media (width >= 40rem) {
+    :root {
+      --bar-space: 92px;
+    }
+  }
+  @media (width >= 64rem) {
+    :root {
+      --bar-w: min(max(60%, 720px), 836px);
+    }
+  }
+
+  html {
+    background-color: var(--color-canvas-bottom);
+    -webkit-tap-highlight-color: transparent;
+    /* No rubber-band bounce past the top or bottom of a page (Safari, phones): the page stays put (the owner, 24 Oct). */
+    overscroll-behavior: none;
+    /* Keyboard focus never lands under the top bar (its space plus some room). */
+    scroll-padding-top: calc(var(--bar-space) + 12px);
+  }
+
+  body {
+    isolation: isolate;
+  }
+  body:has([data-top-bar]) {
+    padding-top: var(--bar-space);
+  }
+
+  /* Orriso canvas: soft grey gradient with a faint grain. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      var(--grain),
+      linear-gradient(180deg, var(--color-canvas-top), var(--color-canvas-bottom));
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-ink-2); /* a thin grey line (the owner asked for no blue rings); 3.5:1 even on the darkest canvas */
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: var(--color-blue-tint);
+  }
+}

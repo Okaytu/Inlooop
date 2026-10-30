@@ -1,0 +1,40 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Departments.dc.html": { "expand": "fill", "h": 1040, "is_interactive": true, "title": "Departments B: drag into department cards", "w": 1440, "x": 1520, "y": 1460 },
+    "DepartmentsGrid.dc.html": { "expand": "fill", "h": 1040, "is_interactive": true, "title": "Departments A: people × departments grid", "w": 1440, "x": 0, "y": 1460 },
+    "Main.dc.html": { "expand": "fill", "h": 1040, "is_interactive": true, "title": "Team › Org chart (desktop)", "w": 1440, "x": 0, "y": 0 },
+    "Phone.dc.html": { "h": 844, "is_interactive": true, "title": "Team › Org chart (phone)", "w": 390, "x": 1520, "y": 0 },
+    "StyleColumns.dc.html": { "h": 880, "title": "Org chart style C: level columns", "w": 1200, "x": 1280, "y": 2920 },
+    "StyleOrbit.dc.html": { "h": 880, "title": "Org chart style D: orbit", "w": 1200, "x": 2560, "y": 2920 },
+    "StyleTree.dc.html": { "h": 880, "is_interactive": true, "title": "Org chart style B: photo tree", "w": 1200, "x": 0, "y": 2920 },
+    "OrbitEdit.dc.html": { "h": 880, "is_interactive": true, "title": "Orbit D1: editable (drag a face to another ring)", "w": 1200, "x": 0, "y": 4220 },
+    "OrbitSectors.dc.html": { "h": 880, "title": "Orbit D2: departments as slices", "w": 1200, "x": 1280, "y": 4220 },
+    "OrbitArc.dc.html": { "h": 880, "title": "Orbit D3: half orbit for wide screens", "w": 1200, "x": 2560, "y": 4220 },
+    "OrbitNight.dc.html": { "h": 880, "title": "Orbit D4: night", "w": 1200, "x": 3840, "y": 4220 },
+    "OrbitScale.dc.html": { "h": 1000, "is_interactive": true, "title": "Orbit D1 at 50 people: tap a face for their chain, a department for its links", "w": 1440, "x": 0, "y": 5520 },
+    "OrbitLayers.dc.html": { "h": 1000, "is_interactive": true, "title": "Orbit D1 with your own layers, and new people waiting to be placed", "w": 1440, "x": 1520, "y": 5520 }
+  },
+  "createdOnFiles": { "at": "2026-10-18T08:20:00Z", "v": 1 },
+  "designSystems": [],
+  "launch": { "view": "canvas" },
+  "notes": {
+    "heading": { "kind": "title1", "maxW": 2380, "text": "Org chart: who reports to whom, in level rows", "w": 240, "x": 0, "y": -300 },
+    "heading2": { "kind": "title1", "maxW": 2960, "text": "Departments: two ways to edit them", "w": 240, "x": 0, "y": 1160 },
+    "heading3": { "kind": "title1", "maxW": 3760, "text": "More org chart styles to compare (style A is the one at the top)", "w": 240, "x": 0, "y": 2620 },
+    "heading4": { "kind": "title1", "maxW": 5040, "text": "Orbit variations", "w": 240, "x": 0, "y": 3920 },
+    "heading5": { "kind": "title1", "maxW": 2960, "text": "Orbit D1 with 50 people, and with your own layers", "w": 240, "x": 0, "y": 5220 },
+    "rules": {
+      "fill": "gray",
+      "size": 24,
+      "text": "Who can do what\n\n• Owner (you): changes anyone, Top management included. Always stays in Top management. Can hand ownership to another Top manager later.\n\n• Top management: changes Middle and Lower people and manages departments. Can't change another Top manager, or themselves.\n\n• Middle and Lower management: see the org chart, can't change it.\n\n• Changes wait in a list until you press Apply, so a reorganisation can be planned in one go.\n\n• Moving down someone who leads people: their people move up to that person's old manager, shown in the list so you can adjust.\n\n• Departments group people. One person can be in several. They don't change who sees which task.",
+      "w": 390,
+      "x": 1990,
+      "y": 0
+    }
+  },
+  "order": ["Main.dc.html", "Phone.dc.html", "DepartmentsGrid.dc.html", "Departments.dc.html", "StyleTree.dc.html", "StyleColumns.dc.html", "StyleOrbit.dc.html", "OrbitEdit.dc.html", "OrbitSectors.dc.html", "OrbitArc.dc.html", "OrbitNight.dc.html", "OrbitScale.dc.html", "OrbitLayers.dc.html"],
+  "pages": [],
+  "title": "Inloop · Levels and departments"
+}

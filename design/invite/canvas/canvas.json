@@ -1,0 +1,41 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Bulk.dc.html": { "h": 1180, "title": "Team › Invite › Several people", "w": 1270, "x": 0, "y": 4380 },
+    "CardCentered.dc.html": { "h": 1000, "title": "A4 · Card, centred on you", "w": 1100, "x": 2360, "y": 1540 },
+    "CardDark.dc.html": { "h": 1000, "title": "A3 · Card, dark top", "w": 1100, "x": 1180, "y": 1540 },
+    "CardPass.dc.html": { "h": 1000, "title": "A2 · Card with a pass strip", "w": 1100, "x": 0, "y": 1540 },
+    "Letter.dc.html": { "h": 1120, "title": "B · Letter", "w": 1270, "x": 1350, "y": 0 },
+    "Main.dc.html": { "h": 1120, "title": "A · Card", "w": 1270, "x": 0, "y": 0 },
+    "Pass.dc.html": { "h": 1120, "title": "C · Team pass", "w": 1270, "x": 2700, "y": 0 },
+    "PassDark.dc.html": { "h": 1000, "title": "C3 · Pass, dark", "w": 1100, "x": 1180, "y": 2960 },
+    "PassNote.dc.html": { "h": 1000, "title": "C4 · Pass with your note on it", "w": 1100, "x": 2360, "y": 2960 },
+    "PassYellow.dc.html": { "h": 1000, "title": "C2 · Pass, yellow top", "w": 1100, "x": 0, "y": 2960 },
+    "PassDarkPhone.dc.html": { "h": 1000, "title": "C3 on phones: three ways", "w": 1300, "x": 3540, "y": 2960 }
+  },
+  "createdOnFiles": { "at": "2026-10-18T14:20:00Z", "v": 1 },
+  "designSystems": [],
+  "launch": { "view": "canvas" },
+  "notes": {
+    "bulk": { "kind": "title1", "maxW": 1270, "text": "Adding several people at once", "w": 240, "x": 0, "y": 4080 },
+    "cards": { "kind": "title1", "maxW": 3460, "text": "More of A: the card", "w": 240, "x": 0, "y": 1240 },
+    "emails": { "kind": "title1", "maxW": 3970, "text": "Invite email: pick A, B or C", "w": 240, "x": 0, "y": -300 },
+    "passes": { "kind": "title1", "maxW": 4840, "text": "More of C: the team pass", "w": 240, "x": 0, "y": 2660 }
+  },
+  "order": [
+    "Main.dc.html",
+    "Letter.dc.html",
+    "Pass.dc.html",
+    "CardPass.dc.html",
+    "CardDark.dc.html",
+    "CardCentered.dc.html",
+    "PassYellow.dc.html",
+    "PassDark.dc.html",
+    "PassNote.dc.html",
+    "PassDarkPhone.dc.html",
+    "Bulk.dc.html"
+  ],
+  "pages": [],
+  "title": "Inloop invite emails"
+}

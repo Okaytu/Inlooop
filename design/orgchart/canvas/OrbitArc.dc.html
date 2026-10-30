@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Org chart, half orbit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.face{position:absolute;display:grid;place-items:center;width:60px;height:60px;border-radius:999px;background:#FFFFFF;font-size:17px;color:#393939}
+.name{position:absolute;transform:translateX(-50%);padding:3px 10px;border-radius:999px;background:rgba(255,255,255,0.94);text-align:center;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.06);line-height:1.25}
+</style>
+</helmet>
+<div style="width: 1200px; height: 880px; box-sizing: border-box; padding: 32px 40px; font-family: 'Urbanist', system-ui, sans-serif; color: #393939; background: linear-gradient(180deg, #D9D9D9, #BDBDBD)">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px">
+    <h1 style="margin: 0; font-size: 24px; font-weight: 500">Org chart</h1>
+    <p style="margin: 0; font-size: 14px">Leaders at the base; each arc up is the next level.</p>
+  </div>
+  <section aria-label="Org chart" style="position: relative; height: 760px; border-radius: 28px; background: rgba(255,255,255,0.4); overflow: hidden">
+    <sc-for list="{{ discs }}" as="d" hint-placeholder-count="3">
+      <div aria-hidden="true" style="position: absolute; left: {{ d.x }}px; top: {{ d.y }}px; width: {{ d.size }}px; height: {{ d.size }}px; border-radius: 999px; background: {{ d.bg }}; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.8)"></div>
+    </sc-for>
+    <sc-for list="{{ labels }}" as="l" hint-placeholder-count="3">
+      <p style="position: absolute; left: 560px; top: {{ l.y }}px; transform: translateX(-50%); margin: 0; font-size: 13px; font-weight: 500; color: {{ l.ink }}">{{ l.text }}</p>
+    </sc-for>
+    <sc-for list="{{ lines }}" as="ln" hint-placeholder-count="6">
+      <div aria-hidden="true" style="position: absolute; left: {{ ln.x }}px; top: {{ ln.y }}px; width: {{ ln.len }}px; height: 0; border-top: 2px solid rgba(57,57,57,0.28); transform-origin: 0 0; transform: rotate({{ ln.deg }}deg)"></div>
+    </sc-for>
+    <sc-for list="{{ people }}" as="p" hint-placeholder-count="8">
+      <div>
+        <span class="face" role="img" aria-label="{{ p.label }}" style="left: {{ p.fx }}px; top: {{ p.fy }}px; box-shadow: 0 0 0 3px {{ p.ring }}, 0 10px 24px rgba(0,0,0,.12)">{{ p.initials }}</span>
+        <span class="name" style="left: {{ p.cx }}px; top: {{ p.ny }}px"><span style="display: block; font-size: 13px">{{ p.name }}</span><span style="display: block; font-size: 11px; color: #5F5E5A">{{ p.title }}</span></span>
+      </div>
+    </sc-for>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const people = [
+      { id: 'nit', name: 'Nit Gami', initials: 'NG', title: 'Founder', level: 'top', boss: null },
+      { id: 'meera', name: 'Meera Shah', initials: 'MS', title: 'Director', level: 'top', boss: null },
+      { id: 'ravi', name: 'Ravi Kumar', initials: 'RK', title: 'Operations manager', level: 'middle', boss: 'nit' },
+      { id: 'priya', name: 'Priya Nair', initials: 'PN', title: 'Sales manager', level: 'middle', boss: 'meera' },
+      { id: 'asha', name: 'Asha Patel', initials: 'AP', title: 'Shift lead', level: 'lower', boss: 'ravi' },
+      { id: 'kiran', name: 'Kiran Rao', initials: 'KR', title: 'Team leader', level: 'lower', boss: 'ravi' },
+      { id: 'manoj', name: 'Manoj Iyer', initials: 'MI', title: 'Store supervisor', level: 'lower', boss: 'ravi' },
+      { id: 'esha', name: 'Esha Desai', initials: 'ED', title: 'Sales lead', level: 'lower', boss: 'priya' }
+    ];
+    const CX = 560, CY = 712;
+    const EDGE = { top: 170, middle: 380, lower: 560 }, RING = { top: 96, middle: 276, lower: 470 };
+    const INK = { top: '#0C447C', middle: '#3B6D11', lower: '#854F0B' };
+    const kids = (id) => people.filter((p) => p.boss === id);
+    const pos = {};
+    let cursor = 0;
+    const place = (p) => { const ch = kids(p.id); if (!ch.length) { pos[p.id] = cursor + 0.5; cursor += 1; return; } const s = cursor; ch.forEach(place); pos[p.id] = (s + cursor) / 2; };
+    people.filter((p) => !p.boss).forEach(place);
+    const at = (p) => { const a = (-168 + (pos[p.id] / cursor) * 156) * Math.PI / 180; return { x: CX + RING[p.level] * Math.cos(a), y: CY + RING[p.level] * Math.sin(a) }; };
+    const disc = (r, bg) => ({ x: CX - r, y: CY - r, size: 2 * r, bg });
+    return {
+      discs: [disc(EDGE.lower, 'rgba(250,238,218,0.95)'), disc(EDGE.middle, 'rgba(234,243,222,0.98)'), disc(EDGE.top, '#E6F1FB')],
+      labels: [
+        { y: CY - EDGE.lower + 14, text: 'Lower management', ink: '#633806' },
+        { y: CY - EDGE.middle + 14, text: 'Middle management', ink: '#27500A' },
+        { y: CY - EDGE.top + 14, text: 'Top management', ink: '#0C447C' }
+      ],
+      lines: people.filter((p) => p.boss).map((p) => {
+        const a = at(people.find((m) => m.id === p.boss)), b = at(p), dx = b.x - a.x, dy = b.y - a.y;
+        return { x: Math.round(a.x), y: Math.round(a.y), len: Math.round(Math.hypot(dx, dy)), deg: Math.round(Math.atan2(dy, dx) * 1800 / Math.PI) / 10 };
+      }),
+      people: people.map((p) => {
+        const c = at(p);
+        return {
+          initials: p.initials, name: p.name, title: p.title, ring: INK[p.level],
+          label: p.name + ', ' + p.title + ', ' + p.level + ' management',
+          fx: Math.round(c.x - 30), fy: Math.round(c.y - 30), cx: Math.round(c.x), ny: Math.round(c.y + 36)
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

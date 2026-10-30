@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Org chart, photo tree</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.node{position:absolute;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:14px 10px 12px;border-radius:24px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.05),0 12px 28px rgba(0,0,0,.08);text-align:center}
+.face{display:grid;place-items:center;width:56px;height:56px;border-radius:999px;font-size:17px;color:#393939;background:#FFFFFF}
+.fold{position:absolute;display:flex;align-items:center;gap:4px;height:28px;padding:0 10px;border:0;border-radius:999px;background:#393939;color:#FFFFFF;font:inherit;font-size:12px;cursor:pointer;transform:translateX(-50%)}
+.fold:focus-visible{outline:1px solid #5F5E5A;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1200px; height: 880px; box-sizing: border-box; padding: 32px 40px; font-family: 'Urbanist', system-ui, sans-serif; color: #393939; background: linear-gradient(180deg, #D9D9D9, #BDBDBD)">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px">
+    <h1 style="margin: 0; font-size: 24px; font-weight: 500">Org chart</h1>
+    <p style="margin: 0; display: flex; gap: 14px; font-size: 13px">
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #0C447C"></span>Top</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #3B6D11"></span>Middle</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #854F0B"></span>Lower</span>
+    </p>
+  </div>
+  <section aria-label="Org chart" style="position: relative; height: 760px; border-radius: 28px; background: rgba(255,255,255,0.55); overflow: hidden">
+    <div style="position: absolute; left: {{ offset }}px; top: 0; width: {{ width }}px; height: 760px">
+      <sc-for list="{{ segs }}" as="s" hint-placeholder-count="6">
+        <div aria-hidden="true" style="position: absolute; left: {{ s.x }}px; top: {{ s.y }}px; width: {{ s.w }}px; height: {{ s.h }}px; border-left: {{ s.bl }}; border-top: {{ s.bt }}; border-radius: {{ s.r }}"></div>
+      </sc-for>
+      <sc-for list="{{ nodes }}" as="n" hint-placeholder-count="8">
+        <div class="node" style="left: {{ n.x }}px; top: {{ n.y }}px; width: 176px; height: 150px">
+          <span class="face" style="box-shadow: 0 0 0 3px {{ n.ring }}">{{ n.initials }}</span>
+          <span style="margin-top: 10px; font-size: 15px">{{ n.name }}</span>
+          <span style="font-size: 13px; color: #5F5E5A">{{ n.title }}</span>
+          <span style="margin-top: 6px; padding: 1px 8px; border-radius: 999px; font-size: 12px; background: {{ n.tagBg }}; color: {{ n.tagFg }}">{{ n.level }}</span>
+        </div>
+      </sc-for>
+      <sc-for list="{{ folds }}" as="f" hint-placeholder-count="3">
+        <button type="button" class="fold" aria-expanded="{{ f.open }}" aria-label="{{ f.label }}" onClick="{{ f.toggle }}" style="left: {{ f.x }}px; top: {{ f.y }}px">{{ f.text }}</button>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":880}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { closed: [] };
+  }
+  renderVals() {
+    const people = [
+      { id: 'nit', name: 'Nit Gami', initials: 'NG', title: 'Founder', level: 'top', boss: null },
+      { id: 'meera', name: 'Meera Shah', initials: 'MS', title: 'Director', level: 'top', boss: null },
+      { id: 'ravi', name: 'Ravi Kumar', initials: 'RK', title: 'Operations manager', level: 'middle', boss: 'nit' },
+      { id: 'priya', name: 'Priya Nair', initials: 'PN', title: 'Sales manager', level: 'middle', boss: 'meera' },
+      { id: 'asha', name: 'Asha Patel', initials: 'AP', title: 'Shift lead', level: 'lower', boss: 'ravi' },
+      { id: 'kiran', name: 'Kiran Rao', initials: 'KR', title: 'Team leader', level: 'lower', boss: 'ravi' },
+      { id: 'manoj', name: 'Manoj Iyer', initials: 'MI', title: 'Store supervisor', level: 'lower', boss: 'ravi' },
+      { id: 'esha', name: 'Esha Desai', initials: 'ED', title: 'Sales lead', level: 'lower', boss: 'priya' }
+    ];
+    const TAG = { top: ['Top', '#E6F1FB', '#0C447C'], middle: ['Middle', '#EAF3DE', '#27500A'], lower: ['Lower', '#FAEEDA', '#633806'] };
+    const { closed } = this.state;
+    const kids = (id) => people.filter((p) => p.boss === id);
+    const SLOT = 216, ROW = 230, W = 176, H = 150;
+    const pos = {}, depth = {}, shown = [];
+    let cursor = 0;
+    const place = (p, d) => {
+      shown.push(p); depth[p.id] = d;
+      const ch = closed.includes(p.id) ? [] : kids(p.id);
+      if (!ch.length) { pos[p.id] = cursor + 0.5; cursor += 1; return; }
+      const start = cursor;
+      ch.forEach((c) => place(c, d + 1));
+      pos[p.id] = (start + cursor) / 2;
+    };
+    people.filter((p) => !p.boss).forEach((p) => place(p, 0));
+    const cx = (id) => pos[id] * SLOT, top = (id) => 24 + depth[id] * ROW;
+    const segs = [];
+    shown.forEach((p) => {
+      if (!p.boss || !pos.hasOwnProperty(p.boss)) return;
+      const x1 = cx(p.boss), y1 = top(p.boss) + H, x2 = cx(p.id), y2 = top(p.id), mid = y1 + (y2 - y1) / 2 + 6;
+      const line = '2px solid #B4B2A9';
+      segs.push({ x: x1 - 1, y: y1, w: 0, h: mid - y1, bl: line, bt: '0 solid transparent', r: '0' });
+      segs.push({ x: Math.min(x1, x2) - 1, y: mid, w: Math.abs(x2 - x1) + 2, h: 0, bl: '0 solid transparent', bt: line, r: '0' });
+      segs.push({ x: x2 - 1, y: mid, w: 0, h: y2 - mid, bl: line, bt: '0 solid transparent', r: '0' });
+    });
+    const width = cursor * SLOT;
+    return {
+      width,
+      offset: Math.max(0, Math.round((1120 - width) / 2)),
+      segs,
+      nodes: shown.map((p) => ({
+        name: p.name, initials: p.initials, title: p.title,
+        level: TAG[p.level][0], tagBg: TAG[p.level][1], tagFg: TAG[p.level][2],
+        ring: TAG[p.level][2],
+        x: Math.round(cx(p.id) - W / 2), y: top(p.id)
+      })),
+      folds: shown.filter((p) => kids(p.id).length).map((p) => {
+        const open = !closed.includes(p.id), n = kids(p.id).length;
+        return {
+          open, x: Math.round(cx(p.id)), y: top(p.id) + H - 14,
+          text: open ? 'Hide ' + n : 'Show ' + n,
+          label: (open ? 'Hide ' : 'Show ') + p.name.split(' ')[0] + '’s ' + n + (n === 1 ? ' person' : ' people'),
+          toggle: () => this.setState({ closed: open ? closed.concat(p.id) : closed.filter((x) => x !== p.id) })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

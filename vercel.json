@@ -1,0 +1,11 @@
+{
+  "regions": [
+    "bom1"
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/purge-bin",
+      "schedule": "0 22 * * *"
+    }
+  ]
+}

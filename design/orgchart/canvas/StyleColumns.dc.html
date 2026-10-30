@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Org chart, level columns</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.avatar{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:999px;background:#FFFFFF;border:1px solid #E5E3DC;font-size:12px;color:#393939}
+.person{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 12px;border-radius:16px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.06);box-sizing:border-box}
+</style>
+</helmet>
+<div style="width: 1200px; height: 880px; box-sizing: border-box; padding: 32px 40px; font-family: 'Urbanist', system-ui, sans-serif; color: #393939; background: linear-gradient(180deg, #D9D9D9, #BDBDBD)">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px">
+    <h1 style="margin: 0; font-size: 24px; font-weight: 500">Org chart</h1>
+    <p style="margin: 0; font-size: 14px">Drag a person to another column to change their level.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; height: 760px">
+    <sc-for list="{{ columns }}" as="col" hint-placeholder-count="3">
+      <section aria-label="{{ col.title }}" style="display: flex; flex-direction: column; gap: 14px; padding: 18px 16px; border-radius: 28px; background: {{ col.bg }}">
+        <div style="display: flex; align-items: baseline; justify-content: space-between">
+          <h2 style="margin: 0; font-size: 18px; font-weight: 500; color: {{ col.ink }}">{{ col.title }}</h2>
+          <span style="font-size: 13px; color: {{ col.sub }}">{{ col.count }}</span>
+        </div>
+        <sc-for list="{{ col.groups }}" as="g" hint-placeholder-count="2">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <sc-if value="{{ g.label }}" hint-placeholder-val="{{ true }}">
+              <p style="margin: 2px 0 0 4px; display: flex; align-items: center; gap: 6px; font-size: 13px; color: {{ col.sub }}">
+                <span class="avatar" style="width: 20px; height: 20px; font-size: 9px">{{ g.bossInitials }}</span>
+                {{ g.label }}
+              </p>
+            </sc-if>
+            <sc-for list="{{ g.people }}" as="p" hint-placeholder-count="2">
+              <div class="person">
+                <span class="avatar">{{ p.initials }}</span>
+                <span style="flex: 1; min-width: 0; line-height: 1.3">
+                  <span style="display: block; font-size: 15px">{{ p.name }}</span>
+                  <span style="display: block; font-size: 13px; color: #5F5E5A">{{ p.title }}</span>
+                </span>
+                <span style="font-size: 12px; color: #5F5E5A">{{ p.leads }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </section>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const people = [
+      { id: 'nit', name: 'Nit Gami', initials: 'NG', title: 'Founder', level: 'top', boss: null },
+      { id: 'meera', name: 'Meera Shah', initials: 'MS', title: 'Director', level: 'top', boss: null },
+      { id: 'ravi', name: 'Ravi Kumar', initials: 'RK', title: 'Operations manager', level: 'middle', boss: 'nit' },
+      { id: 'priya', name: 'Priya Nair', initials: 'PN', title: 'Sales manager', level: 'middle', boss: 'meera' },
+      { id: 'asha', name: 'Asha Patel', initials: 'AP', title: 'Shift lead', level: 'lower', boss: 'ravi' },
+      { id: 'kiran', name: 'Kiran Rao', initials: 'KR', title: 'Team leader', level: 'lower', boss: 'ravi' },
+      { id: 'manoj', name: 'Manoj Iyer', initials: 'MI', title: 'Store supervisor', level: 'lower', boss: 'ravi' },
+      { id: 'esha', name: 'Esha Desai', initials: 'ED', title: 'Sales lead', level: 'lower', boss: 'priya' }
+    ];
+    const byId = (id) => people.find((p) => p.id === id);
+    const card = (p) => { const n = people.filter((r) => r.boss === p.id).length; return { name: p.name, initials: p.initials, title: p.title, leads: n ? 'Leads ' + n : '' }; };
+    const COLS = [
+      { key: 'top', title: 'Top management', bg: 'rgba(230,241,251,0.9)', ink: '#0C447C', sub: '#185FA5' },
+      { key: 'middle', title: 'Middle management', bg: 'rgba(234,243,222,0.9)', ink: '#27500A', sub: '#3B6D11' },
+      { key: 'lower', title: 'Lower management', bg: 'rgba(250,238,218,0.9)', ink: '#633806', sub: '#854F0B' }
+    ];
+    return {
+      columns: COLS.map((c) => {
+        const here = people.filter((p) => p.level === c.key);
+        const bosses = [...new Set(here.map((p) => p.boss))];
+        return Object.assign({}, c, {
+          count: here.length + (here.length === 1 ? ' person' : ' people'),
+          groups: bosses.map((b) => {
+            const boss = b ? byId(b) : null;
+            return {
+              label: boss ? boss.name.split(' ')[0] + '’s team' : '',
+              bossInitials: boss ? boss.initials : '',
+              people: here.filter((p) => p.boss === b).map(card)
+            };
+          })
+        });
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

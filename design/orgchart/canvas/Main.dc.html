@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team org chart</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#393939}a:hover{color:#5F5E5A}
+.card{position:absolute;display:flex;gap:10px;align-items:flex-start;box-sizing:border-box;padding:12px 12px 10px;border:0;border-radius:20px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 24px rgba(0,0,0,.07);font:inherit;color:#393939;text-align:left;cursor:grab}
+.card.locked{cursor:pointer}
+.card:focus-visible{outline:1px solid #5F5E5A;outline-offset:3px}
+.avatar{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:999px;background:#FFFFFF;border:1px solid #E5E3DC;font-size:11px;color:#393939}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:#EFEDE6;font-size:12px;color:#393939;white-space:nowrap}
+.iconbtn{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:999px;background:transparent;color:#5F5E5A;cursor:pointer;font:inherit}
+.iconbtn:hover{background:#F7F6F2;color:#393939}
+.iconbtn:focus-visible,.tab:focus-visible,.btn:focus-visible,.seg:focus-visible,.chipbtn:focus-visible,select:focus-visible,input:focus-visible{outline:1px solid #5F5E5A;outline-offset:2px}
+.tab{display:grid;place-items:center;height:36px;padding:0 18px;border-radius:999px;font-size:15px;color:#393939;text-decoration:none}
+.btn{height:40px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-size:15px;cursor:pointer}
+.seg{flex:1;height:36px;border:0;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.seg:disabled{cursor:not-allowed}
+.chipbtn{height:36px;padding:0 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.panel{box-sizing:border-box;padding:20px;border-radius:28px;background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 24px rgba(0,0,0,.06)}
+select{width:100%;height:48px;padding:0 14px;border-radius:16px;border:1px solid #E5E3DC;background:#F7F6F2;font:inherit;font-size:15px;color:#393939}
+</style>
+</helmet>
+<div style="position: relative; min-height: 1040px; box-sizing: border-box; padding: 16px 24px 48px; font-family: 'Urbanist', system-ui, sans-serif; color: #393939; background: linear-gradient(180deg, #D9D9D9, #BDBDBD)">
+
+  <header style="max-width: 1392px; margin: 0 auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; min-height: 76px; padding: 12px 18px 12px 24px; box-sizing: border-box; border-radius: 28px; background: rgba(255,255,255,0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7), 0 10px 30px rgba(0,0,0,0.06)">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #393939">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M20.5 5.2A11 11 0 1 0 25 14" stroke="#393939" stroke-width="2.4" stroke-linecap="round"></path><circle cx="23.6" cy="7.6" r="3" fill="#F4BE50"></circle></svg>
+      <span style="font-size: 24px; font-weight: 500">inloop</span>
+    </a>
+    <label style="flex: 1 1 260px; max-width: 480px; display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,0.6); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+      <input type="text" placeholder="Search tasks and people" aria-label="Search tasks and people" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 15px; color: #393939; outline: none">
+    </label>
+    <div style="margin-left: auto; display: flex; align-items: center; gap: 8px">
+      <button type="button" class="iconbtn" aria-label="Notifications" style="width: 40px; height: 40px; background: rgba(255,255,255,0.8); box-shadow: inset 0 0 0 1px #E5E3DC; color: #393939">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+      </button>
+      <button type="button" class="btn" style="display: flex; align-items: center; gap: 8px; background: #393939; color: #FFFFFF">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+        New task
+      </button>
+      <span class="avatar" style="width: 40px; height: 40px; font-size: 13px">NG</span>
+    </div>
+  </header>
+
+  <main style="max-width: 1392px; margin: 0 auto; padding-top: 28px">
+    <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #393939">
+        <span style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: #393939; color: #FFFFFF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+        </span>
+        <span style="line-height: 1.2"><span style="display: block; font-size: 12px">Back</span><span style="display: block; font-size: 15px">Tasks</span></span>
+      </a>
+      <h1 style="margin: 0; font-size: 24px; font-weight: 500">Team</h1>
+      <nav aria-label="Team views" style="margin-left: auto; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #EFEDE6">
+        <a href="Main.dc.html" class="tab">People</a>
+        <a href="Main.dc.html" class="tab" aria-current="page" style="background: #393939; color: #FFFFFF">Org chart</a>
+        <a href="DepartmentsGrid.dc.html" class="tab">Departments</a>
+      </nav>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 20px 0 16px">
+      <label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,0.8); flex: 0 1 260px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input type="text" value="{{ query }}" onChange="{{ onQuery }}" placeholder="Find a person" aria-label="Find a person" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 15px; color: #393939; outline: none">
+      </label>
+      <label style="display: flex; align-items: center; gap: 8px">
+        <span style="font-size: 14px">Department</span>
+        <select value="{{ dept }}" onChange="{{ onDept }}" style="width: 190px; height: 44px; border-radius: 999px; background: rgba(255,255,255,0.8)">
+          <option value="all">All departments</option>
+          <sc-for list="{{ deptOptions }}" as="d" hint-placeholder-count="3">
+            <option value="{{ d.name }}">{{ d.name }}</option>
+          </sc-for>
+        </select>
+      </label>
+      <p style="margin: 0 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; background: rgba(255,255,255,0.7); font-size: 13px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        {{ rule }}
+      </p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+      <section aria-label="Org chart" class="panel" style="flex: 999 1 640px; min-width: 0; padding: 8px; overflow-x: auto">
+        <div style="position: relative; width: {{ chart.w }}px; height: {{ chart.h }}px">
+          <sc-for list="{{ lanes }}" as="ln" hint-placeholder-count="3">
+            <div onDragOver="{{ ln.onDragOver }}" onDragLeave="{{ ln.onDragLeave }}" onDrop="{{ ln.onDrop }}" style="position: absolute; left: 0; right: 0; top: {{ ln.top }}px; height: {{ ln.h }}px; box-sizing: border-box; border-radius: 22px; background: {{ ln.bg }}; outline: {{ ln.outline }}; outline-offset: -6px">
+              <div style="position: absolute; left: 16px; top: 18px; width: 168px">
+                <span style="display: inline-block; padding: 3px 10px; border-radius: 999px; background: {{ ln.tint }}; color: {{ ln.ink }}; font-size: 13px; font-weight: 500">{{ ln.title }}</span>
+                <p style="margin: 8px 0 0 2px; font-size: 12px; line-height: 1.4; color: #5F5E5A">{{ ln.desc }}</p>
+                <p style="margin: 4px 0 0 2px; font-size: 12px; color: #5F5E5A">{{ ln.count }}</p>
+              </div>
+              <sc-if value="{{ ln.showDivider }}" hint-placeholder-val="{{ true }}">
+                <div aria-hidden="true" style="position: absolute; left: 16px; right: 16px; bottom: 0; border-top: 1px solid #E5E3DC"></div>
+              </sc-if>
+            </div>
+          </sc-for>
+
+          <sc-for list="{{ segs }}" as="s" hint-placeholder-count="6">
+            <div aria-hidden="true" style="position: absolute; pointer-events: none; left: {{ s.x }}px; top: {{ s.y }}px; width: {{ s.w }}px; height: {{ s.h }}px; border-left: {{ s.bl }}; border-top: {{ s.bt }}"></div>
+          </sc-for>
+
+          <sc-for list="{{ cards }}" as="c" hint-placeholder-count="8">
+            <button type="button" class="{{ c.cls }}" draggable="{{ c.draggable }}" onClick="{{ c.select }}" onDragStart="{{ c.onDragStart }}" onDragEnd="{{ c.onDragEnd }}" onDragOver="{{ c.onDragOver }}" onDragLeave="{{ c.onDragLeave }}" onDrop="{{ c.onDrop }}" aria-label="{{ c.label }}" aria-pressed="{{ c.selected }}" title="{{ c.hint }}" style="left: {{ c.x }}px; top: {{ c.y }}px; width: {{ c.w }}px; height: {{ c.h }}px; opacity: {{ c.opacity }}; box-shadow: {{ c.ring }}">
+              <span class="avatar">{{ c.initials }}</span>
+              <span style="flex: 1; min-width: 0; line-height: 1.3">
+                <span style="display: flex; align-items: center; gap: 6px">
+                  <span style="font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ c.name }}</span>
+                  <sc-if value="{{ c.owner }}" hint-placeholder-val="{{ false }}">
+                    <span class="pill">Owner</span>
+                  </sc-if>
+                  <sc-if value="{{ c.locked }}" hint-placeholder-val="{{ false }}">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="flex: none"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  </sc-if>
+                </span>
+                <span style="display: block; font-size: 13px; color: #5F5E5A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ c.title }}</span>
+                <span style="display: flex; gap: 4px; margin-top: 5px; overflow: hidden">
+                  <sc-for list="{{ c.depts }}" as="d" hint-placeholder-count="2">
+                    <span class="pill" style="background: #F7F6F2; color: #5F5E5A">{{ d }}</span>
+                  </sc-for>
+                </span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
+      <aside style="flex: 1 1 320px; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
+        <sc-if value="{{ changes.any }}" hint-placeholder-val="{{ true }}">
+          <section aria-labelledby="changes-title" class="panel" style="box-shadow: 0 0 0 1px #5F5E5A, 0 10px 24px rgba(0,0,0,.08)">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+              <h2 id="changes-title" style="margin: 0; font-size: 18px; font-weight: 500">{{ changes.title }}</h2>
+              <span style="font-size: 13px; color: #5F5E5A">Not applied yet</span>
+            </div>
+            <ul style="list-style: none; margin: 12px 0 0; padding: 0">
+              <sc-for list="{{ changes.items }}" as="ch" hint-placeholder-count="2">
+                <li style="display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; border-top: 1px solid #E5E3DC">
+                  <span style="flex: 1; min-width: 0">
+                    <span style="display: block; font-size: 15px">{{ ch.name }}</span>
+                    <span style="display: block; font-size: 13px; color: #5F5E5A">{{ ch.text }}</span>
+                  </span>
+                  <button type="button" class="iconbtn" aria-label="{{ ch.undoLabel }}" title="{{ ch.undoLabel }}" onClick="{{ ch.undo }}" style="width: 36px; height: 36px">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg>
+                  </button>
+                </li>
+              </sc-for>
+            </ul>
+            <p style="margin: 8px 0 0; font-size: 13px; color: #5F5E5A">Nothing changes for anyone until you apply. Then everyone's task lists follow the new structure.</p>
+            <div style="display: flex; gap: 10px; margin-top: 16px">
+              <button type="button" class="btn" onClick="{{ changes.apply }}" style="flex: 1; background: #393939; color: #FFFFFF">{{ changes.applyLabel }}</button>
+              <button type="button" class="btn" onClick="{{ changes.discard }}" style="background: #FFFFFF; color: #393939; box-shadow: inset 0 0 0 1px #E5E3DC">Discard</button>
+            </div>
+          </section>
+        </sc-if>
+
+        <sc-if value="{{ person.open }}" hint-placeholder-val="{{ true }}">
+          <section aria-labelledby="person-title" class="panel">
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span class="avatar" style="width: 44px; height: 44px; font-size: 14px">{{ person.initials }}</span>
+              <div style="flex: 1; min-width: 0">
+                <h2 id="person-title" style="margin: 0; font-size: 18px; font-weight: 500">{{ person.name }}</h2>
+                <p style="margin: 2px 0 0; font-size: 13px; color: #5F5E5A">{{ person.title }}</p>
+              </div>
+              <button type="button" class="iconbtn" aria-label="Close" onClick="{{ person.close }}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+              </button>
+            </div>
+
+            <sc-if value="{{ person.lockedNote }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 14px 0 0; padding: 10px 14px; border-radius: 16px; background: #F7F6F2; font-size: 14px">{{ person.lockedNote }}</p>
+            </sc-if>
+
+            <p style="margin: 18px 0 8px; font-size: 13px">Level</p>
+            <div role="radiogroup" aria-label="Level" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #EFEDE6">
+              <sc-for list="{{ person.levels }}" as="lv" hint-placeholder-count="3">
+                <button type="button" role="radio" class="seg" aria-checked="{{ lv.checked }}" disabled="{{ lv.disabled }}" title="{{ lv.hint }}" onClick="{{ lv.pick }}" style="background: {{ lv.bg }}; color: {{ lv.fg }}">{{ lv.label }}</button>
+              </sc-for>
+            </div>
+
+            <sc-if value="{{ person.showBoss }}" hint-placeholder-val="{{ true }}">
+              <label style="display: block; margin-top: 16px">
+                <span style="display: block; margin-bottom: 8px; font-size: 13px">Reports to</span>
+                <select value="{{ person.boss }}" onChange="{{ person.onBoss }}" disabled="{{ person.readOnly }}">
+                  <sc-for list="{{ person.bosses }}" as="m" hint-placeholder-count="3">
+                    <option value="{{ m.id }}">{{ m.label }}</option>
+                  </sc-for>
+                </select>
+              </label>
+            </sc-if>
+
+            <p style="margin: 16px 0 8px; font-size: 13px">Departments</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{ person.depts }}" as="d" hint-placeholder-count="3">
+                <button type="button" class="chipbtn" aria-pressed="{{ d.on }}" disabled="{{ d.disabled }}" onClick="{{ d.toggle }}" style="border: {{ d.border }}; background: {{ d.bg }}; color: {{ d.fg }}">{{ d.label }}</button>
+              </sc-for>
+            </div>
+
+            <p style="margin: 16px 0 0; font-size: 13px; color: #5F5E5A">{{ person.team }}</p>
+          </section>
+        </sc-if>
+
+        <sc-if value="{{ person.empty }}" hint-placeholder-val="{{ false }}">
+          <section class="panel">
+            <h2 style="margin: 0 0 8px; font-size: 18px; font-weight: 500">Change the structure</h2>
+            <p style="margin: 0 0 6px; font-size: 14px">Drag a card onto a person to change who they report to.</p>
+            <p style="margin: 0 0 6px; font-size: 14px">Drag a card into another row to change their level.</p>
+            <p style="margin: 0; font-size: 14px">Or select someone to change it here.</p>
+          </section>
+        </sc-if>
+      </aside>
+    </div>
+  </main>
+
+  <sc-if value="{{ toast.open }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); padding: 12px 20px; border-radius: 999px; background: #393939; color: #FFFFFF; font-size: 15px; box-shadow: 0 14px 40px rgba(0,0,0,0.2); white-space: nowrap">{{ toast.text }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"viewer":{"editor":"enum","options":["Owner (Nit)","Top manager (Meera)"],"default":"Owner (Nit)"},"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const people = [
+      { id: 'nit', name: 'Nit Gami', initials: 'NG', title: 'Founder', level: 'top', reportsTo: null, owner: true, depts: ['Operations', 'Accounts'] },
+      { id: 'meera', name: 'Meera Shah', initials: 'MS', title: 'Director', level: 'top', reportsTo: null, depts: ['Sales', 'Accounts'] },
+      { id: 'ravi', name: 'Ravi Kumar', initials: 'RK', title: 'Operations manager', level: 'middle', reportsTo: 'nit', depts: ['Operations'] },
+      { id: 'priya', name: 'Priya Nair', initials: 'PN', title: 'Sales manager', level: 'middle', reportsTo: 'meera', depts: ['Sales'] },
+      { id: 'asha', name: 'Asha Patel', initials: 'AP', title: 'Shift lead', level: 'lower', reportsTo: 'ravi', depts: ['Operations'] },
+      { id: 'kiran', name: 'Kiran Rao', initials: 'KR', title: 'Team leader', level: 'lower', reportsTo: 'ravi', depts: ['Operations'] },
+      { id: 'manoj', name: 'Manoj Iyer', initials: 'MI', title: 'Store supervisor', level: 'lower', reportsTo: 'ravi', depts: ['Operations', 'Sales'] },
+      { id: 'esha', name: 'Esha Desai', initials: 'ED', title: 'Sales lead', level: 'lower', reportsTo: 'priya', depts: ['Sales'] }
+    ];
+    this.state = { base: people, draft: people, drag: null, overLane: null, overCard: null, selected: null, dept: 'all', query: '', toast: null };
+  }
+
+  LEVELS() {
+    return [
+      { key: 'top', title: 'Top management', short: 'Top', desc: 'Sees every task. Gives work to anyone.', tint: '#E6F1FB', ink: '#0C447C', soft: 'rgba(230,241,251,0.55)' },
+      { key: 'middle', title: 'Middle management', short: 'Middle', desc: 'Sees their people’s tasks.', tint: '#EAF3DE', ink: '#27500A', soft: 'rgba(234,243,222,0.6)' },
+      { key: 'lower', title: 'Lower management', short: 'Lower', desc: 'Sees the tasks they give and get.', tint: '#FAEEDA', ink: '#633806', soft: 'rgba(250,238,218,0.6)' }
+    ];
+  }
+  rank(l) { return { top: 3, middle: 2, lower: 1 }[l]; }
+  idx(l) { return { top: 0, middle: 1, lower: 2 }[l]; }
+  title(l) { return this.LEVELS()[this.idx(l)].title; }
+  first(n) { return n.split(' ')[0]; }
+  ownerView() { return !String(this.props.viewer ?? 'Owner (Nit)').startsWith('Top'); }
+  canMove(p) { return !p.owner && (this.ownerView() || p.level !== 'top'); }
+  canTake(level) { return this.ownerView() || level !== 'top'; }
+  find(list, id) { return list.find((x) => x.id === id); }
+  valid(list) { return list.every((p) => p.level === 'top' ? !p.reportsTo : !!p.reportsTo && !!this.find(list, p.reportsTo) && this.rank(this.find(list, p.reportsTo).level) > this.rank(p.level)); }
+  canLead(m, level) { return this.rank(m.level) > this.rank(level); }
+  set(draft, toast) { this.setState({ draft, toast: toast || null, drag: null, overLane: null, overCard: null }); }
+
+  // A new manager for p: keep theirs if it still fits, else go up their chain, else the closest level above.
+  bossFor(p, level, list, avoid) {
+    if (level === 'top') return null;
+    let b = p.reportsTo ? this.find(list, p.reportsTo) : null;
+    while (b) { if (b.id !== avoid && this.canLead(b, level)) return b.id; b = b.reportsTo ? this.find(list, b.reportsTo) : null; }
+    const any = list.filter((m) => m.id !== p.id && m.id !== avoid && this.canLead(m, level)).sort((a, c) => this.rank(a.level) - this.rank(c.level))[0];
+    return any ? any.id : null;
+  }
+  // p to another level; anyone they lead who'd now be at or above them moves to p's old manager (or the next fit).
+  toLevel(id, level) {
+    const list = this.state.draft;
+    const p = this.find(list, id);
+    if (!p || p.level === level) return;
+    const moved = Object.assign({}, p, { level, reportsTo: this.bossFor(p, level, list, null) });
+    let next = list.map((x) => (x.id === id ? moved : x));
+    next = next.map((r) => {
+      if (r.reportsTo !== id || this.rank(r.level) < this.rank(level)) return r;
+      return Object.assign({}, r, { reportsTo: this.bossFor(Object.assign({}, r, { reportsTo: p.reportsTo }), r.level, next, id) });
+    });
+    this.set(next, p.name + ' moves to ' + this.title(level) + '. Review it on the right.');
+  }
+  toBoss(id, bossId) {
+    const list = this.state.draft;
+    const p = this.find(list, id), b = this.find(list, bossId);
+    if (!p || !b || p.reportsTo === bossId) return;
+    if (!this.canLead(b, p.level)) return this.setState({ toast: this.first(p.name) + ' can’t report to ' + this.first(b.name) + ': they’re not in a higher level.', drag: null, overCard: null });
+    this.set(list.map((x) => (x.id === id ? Object.assign({}, x, { reportsTo: bossId }) : x)), p.name + ' will report to ' + b.name + '.');
+  }
+
+  layout(list) {
+    const kids = (id) => list.filter((p) => p.reportsTo === id);
+    const roots = list.filter((p) => !p.reportsTo || !this.find(list, p.reportsTo)).sort((a, b) => (b.owner ? 1 : 0) - (a.owner ? 1 : 0));
+    const pos = {};
+    let cursor = 0;
+    const place = (p) => {
+      const ch = kids(p.id);
+      if (!ch.length) { pos[p.id] = cursor + 0.5; cursor += 1; return; }
+      const start = cursor;
+      ch.forEach(place);
+      pos[p.id] = (start + cursor) / 2;
+    };
+    roots.forEach(place);
+    return { pos, slots: Math.max(cursor, 1) };
+  }
+
+  renderVals() {
+    const { base, draft, drag, overLane, overCard, selected, dept, query, toast } = this.state;
+    const LANE = 180, CW = 214, CH = 96, SLOT = 236, LEFT = 200;
+    const owner = this.ownerView();
+    const dragging = drag ? this.find(draft, drag) : null;
+    const { pos, slots } = this.layout(draft);
+    const xOf = (id) => LEFT + pos[id] * SLOT;
+    const yOf = (p) => this.idx(p.level) * LANE + (LANE - CH) / 2;
+    const q = query.trim().toLowerCase();
+    const changed = (p) => { const b = this.find(base, p.id); return b.level !== p.level || b.reportsTo !== p.reportsTo || b.depts.join() !== p.depts.join(); };
+
+    const lanes = this.LEVELS().map((lv, i) => {
+      const ok = !!dragging && dragging.level !== lv.key && this.canMove(dragging) && this.canTake(lv.key);
+      const n = draft.filter((p) => p.level === lv.key).length;
+      return {
+        top: i * LANE, h: LANE, title: lv.title, desc: lv.desc, tint: lv.tint, ink: lv.ink,
+        count: n === 1 ? '1 person' : n + ' people',
+        showDivider: i < 2,
+        bg: overLane === lv.key && ok ? lv.soft : 'transparent',
+        outline: overLane === lv.key && ok ? '2px dashed ' + lv.ink : '2px dashed transparent',
+        onDragOver: (e) => { if (!ok) return; e.preventDefault(); if (this.state.overLane !== lv.key) this.setState({ overLane: lv.key, overCard: null }); },
+        onDragLeave: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) this.setState({ overLane: null }); },
+        onDrop: (e) => { e.preventDefault(); const id = this.state.drag; if (ok && id) this.toLevel(id, lv.key); else this.setState({ drag: null, overLane: null }); }
+      };
+    });
+
+    const segs = [];
+    draft.forEach((p) => {
+      const b = p.reportsTo ? this.find(draft, p.reportsTo) : null;
+      if (!b) return;
+      const x1 = xOf(b.id), y1 = yOf(b) + CH, x2 = xOf(p.id), y2 = yOf(p);
+      const mid = Math.round(y2 - 26);
+      const line = (this.find(base, p.id).reportsTo !== p.reportsTo ? 'dashed' : 'solid') + ' ' + (this.find(base, p.id).reportsTo !== p.reportsTo ? '#393939' : '#B4B2A9');
+      segs.push({ x: x1 - 1, y: y1, w: 0, h: mid - y1, bl: '2px ' + line, bt: '0 solid transparent' });
+      segs.push({ x: Math.min(x1, x2) - 1, y: mid, w: Math.abs(x2 - x1) + 2, h: 0, bl: '0 solid transparent', bt: '2px ' + line });
+      segs.push({ x: x2 - 1, y: mid, w: 0, h: y2 - mid, bl: '2px ' + line, bt: '0 solid transparent' });
+    });
+
+    const cards = draft.map((p) => {
+      const movable = this.canMove(p);
+      const target = !!dragging && dragging.id !== p.id && this.canMove(dragging) && this.canLead(p, dragging.level) && dragging.reportsTo !== p.id;
+      const dim = (dept !== 'all' && !p.depts.includes(dept)) || (q && !p.name.toLowerCase().includes(q));
+      const isSel = selected === p.id;
+      const ring = overCard === p.id && target ? '0 0 0 1.5px #393939, 0 10px 24px rgba(0,0,0,.1)'
+        : isSel ? '0 0 0 1px #5F5E5A, 0 10px 24px rgba(0,0,0,.08)'
+        : changed(p) ? '0 0 0 1px #393939, 0 10px 24px rgba(0,0,0,.08)'
+        : '0 1px 2px rgba(0,0,0,.05), 0 10px 24px rgba(0,0,0,.07)';
+      const boss = p.reportsTo ? this.find(draft, p.reportsTo) : null;
+      return {
+        name: p.name, initials: p.initials, title: p.title, owner: !!p.owner, locked: !movable,
+        depts: p.depts,
+        x: Math.round(xOf(p.id) - CW / 2), y: Math.round(yOf(p)), w: CW, h: CH,
+        cls: 'card' + (movable ? '' : ' locked'),
+        draggable: movable, selected: isSel, ring,
+        opacity: dim ? '0.35' : (drag === p.id ? '0.5' : '1'),
+        label: p.name + ', ' + p.title + ', ' + this.title(p.level) + (boss ? ', reports to ' + boss.name : '') + (changed(p) ? ', changed' : ''),
+        hint: movable ? 'Drag onto a person or into a row. Select to edit.' : p.owner ? 'The owner always stays in Top management' : 'Only the owner changes Top management',
+        select: () => this.setState({ selected: isSel ? null : p.id, toast: null }),
+        onDragStart: (e) => { if (!movable) return e.preventDefault(); e.dataTransfer.setData('text/plain', p.id); e.dataTransfer.effectAllowed = 'move'; this.setState({ drag: p.id, toast: null }); },
+        onDragEnd: () => this.setState({ drag: null, overLane: null, overCard: null }),
+        onDragOver: (e) => { if (!target) return; e.preventDefault(); e.stopPropagation(); if (this.state.overCard !== p.id) this.setState({ overCard: p.id, overLane: null }); },
+        onDragLeave: () => { if (this.state.overCard === p.id) this.setState({ overCard: null }); },
+        onDrop: (e) => { e.preventDefault(); e.stopPropagation(); const id = this.state.drag; if (target && id) this.toBoss(id, p.id); else this.setState({ drag: null, overCard: null }); }
+      };
+    });
+
+    const items = draft.filter(changed).map((p) => {
+      const b = this.find(base, p.id);
+      const bits = [];
+      if (b.level !== p.level) bits.push(this.LEVELS()[this.idx(b.level)].short + ' → ' + this.title(p.level));
+      if (b.reportsTo !== p.reportsTo) {
+        const nb = p.reportsTo ? this.find(draft, p.reportsTo) : null, ob = b.reportsTo ? this.find(draft, b.reportsTo) : null;
+        bits.push((nb ? 'reports to ' + this.first(nb.name) : 'no manager') + (ob ? ' (was ' + this.first(ob.name) + ')' : ''));
+      }
+      const added = p.depts.filter((d) => !b.depts.includes(d)), gone = b.depts.filter((d) => !p.depts.includes(d));
+      if (added.length) bits.push('joins ' + added.join(', '));
+      if (gone.length) bits.push('leaves ' + gone.join(', '));
+      return {
+        name: p.name, text: bits.join(' · '),
+        undoLabel: 'Undo the change to ' + p.name,
+        undo: () => {
+          const next = this.state.draft.map((x) => (x.id === p.id ? Object.assign({}, x, { level: b.level, reportsTo: b.reportsTo, depts: b.depts }) : x));
+          if (!this.valid(next)) return this.setState({ toast: 'That would leave someone without a manager above them. Undo the other change first.' });
+          this.set(next, 'Undid the change to ' + this.first(p.name) + '.');
+        }
+      };
+    });
+
+    let person = { open: false, empty: true };
+    const sp = selected ? this.find(draft, selected) : null;
+    if (sp) {
+      const ro = !this.canMove(sp);
+      const kids = draft.filter((r) => r.reportsTo === sp.id).map((r) => this.first(r.name));
+      person = {
+        open: true, empty: false, name: sp.name, initials: sp.initials, title: sp.title, readOnly: ro,
+        lockedNote: ro ? (sp.owner ? 'The owner always stays in Top management. Ownership can be handed to another Top manager later.' : 'Only the owner changes Top management.') : '',
+        levels: this.LEVELS().map((lv) => {
+          const on = sp.level === lv.key, dis = ro || !this.canTake(lv.key);
+          return { label: lv.short, checked: on, disabled: dis, hint: dis && !ro ? 'Only the owner adds people to Top management' : lv.title, bg: on ? '#393939' : 'transparent', fg: on ? '#FFFFFF' : (dis ? '#5F5E5A' : '#393939'), pick: () => this.toLevel(sp.id, lv.key) };
+        }),
+        showBoss: sp.level !== 'top',
+        boss: sp.reportsTo || '',
+        bosses: draft.filter((m) => m.id !== sp.id && this.canLead(m, sp.level)).map((m) => ({ id: m.id, label: m.name + ' · ' + this.LEVELS()[this.idx(m.level)].short })),
+        onBoss: (e) => this.toBoss(sp.id, e.target.value),
+        depts: ['Operations', 'Sales', 'Accounts'].map((d) => {
+          const on = sp.depts.includes(d);
+          return {
+            label: d, on, disabled: ro,
+            border: on ? '0' : '1px solid #E5E3DC', bg: on ? '#393939' : '#FFFFFF', fg: on ? '#FFFFFF' : '#393939',
+            toggle: () => this.set(this.state.draft.map((x) => (x.id === sp.id ? Object.assign({}, x, { depts: on ? x.depts.filter((y) => y !== d) : x.depts.concat(d) }) : x)))
+          };
+        }),
+        team: kids.length ? 'Leads ' + (kids.length > 1 ? kids.slice(0, -1).join(', ') + ' and ' + kids[kids.length - 1] : kids[0]) + '.' : 'Leads no one yet.',
+        close: () => this.setState({ selected: null })
+      };
+    }
+
+    return {
+      rule: owner ? 'You’re the owner: you can change anyone. You stay in Top management.' : 'Top management changes Middle and Lower people. Only the owner changes Top management.',
+      query, onQuery: (e) => this.setState({ query: e.target.value }),
+      dept, onDept: (e) => this.setState({ dept: e.target.value }),
+      deptOptions: [{ name: 'Operations' }, { name: 'Sales' }, { name: 'Accounts' }],
+      chart: { w: LEFT + slots * SLOT + 24, h: 3 * LANE },
+      lanes, segs, cards,
+      changes: {
+        any: items.length > 0,
+        title: items.length === 1 ? '1 change' : items.length + ' changes',
+        items,
+        applyLabel: items.length === 1 ? 'Apply 1 change' : 'Apply ' + items.length + ' changes',
+        apply: () => this.setState({ base: this.state.draft, toast: (items.length === 1 ? '1 change' : items.length + ' changes') + ' applied. Task lists follow the new structure now.' }),
+        discard: () => this.setState({ draft: this.state.base, toast: 'Changes discarded.' })
+      },
+      person,
+      toast: { open: !!toast, text: toast || '' }
+    };
+  }
+}
+</script>
+</body>
+</html>

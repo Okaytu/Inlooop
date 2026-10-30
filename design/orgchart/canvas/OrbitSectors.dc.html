@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Org chart, orbit by department</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.face{position:absolute;display:grid;place-items:center;width:54px;height:54px;border-radius:999px;background:#FFFFFF;font-size:16px;color:#393939}
+.name{position:absolute;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,0.92);font-size:13px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.dept{position:absolute;transform:translate(-50%,-50%);padding:5px 14px;border-radius:999px;background:#393939;color:#FFFFFF;font-size:14px;white-space:nowrap}
+</style>
+</helmet>
+<div style="width: 1200px; height: 880px; box-sizing: border-box; padding: 32px 40px; font-family: 'Urbanist', system-ui, sans-serif; color: #393939; background: linear-gradient(180deg, #D9D9D9, #BDBDBD)">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px">
+    <h1 style="margin: 0; font-size: 24px; font-weight: 500">Org chart</h1>
+    <p style="margin: 0; font-size: 14px">Rings are levels, slices are departments. “+1” means they’re in another department too.</p>
+  </div>
+  <section aria-label="Org chart by department" style="position: relative; height: 760px; border-radius: 28px; background: rgba(255,255,255,0.4); overflow: hidden">
+    <sc-for list="{{ discs }}" as="d" hint-placeholder-count="3">
+      <div aria-hidden="true" style="position: absolute; left: {{ d.x }}px; top: {{ d.y }}px; width: {{ d.size }}px; height: {{ d.size }}px; border-radius: 999px; background: {{ d.bg }}"></div>
+    </sc-for>
+    <sc-for list="{{ dividers }}" as="v" hint-placeholder-count="3">
+      <div aria-hidden="true" style="position: absolute; left: {{ v.x }}px; top: {{ v.y }}px; width: {{ v.len }}px; height: 0; border-top: 3px solid rgba(255,255,255,0.95); transform-origin: 0 0; transform: rotate({{ v.deg }}deg)"></div>
+    </sc-for>
+    <sc-for list="{{ lines }}" as="ln" hint-placeholder-count="6">
+      <div aria-hidden="true" style="position: absolute; left: {{ ln.x }}px; top: {{ ln.y }}px; width: {{ ln.len }}px; height: 0; border-top: 1.5px solid rgba(57,57,57,0.25); transform-origin: 0 0; transform: rotate({{ ln.deg }}deg)"></div>
+    </sc-for>
+    <sc-for list="{{ depts }}" as="d" hint-placeholder-count="3">
+      <span class="dept" style="left: {{ d.x }}px; top: {{ d.y }}px">{{ d.name }} · {{ d.count }}</span>
+    </sc-for>
+    <sc-for list="{{ people }}" as="p" hint-placeholder-count="8">
+      <div>
+        <span class="face" role="img" aria-label="{{ p.label }}" style="left: {{ p.fx }}px; top: {{ p.fy }}px; box-shadow: 0 0 0 3px {{ p.ring }}, 0 10px 24px rgba(0,0,0,.12)">{{ p.initials }}</span>
+        <span class="name" style="left: {{ p.cx }}px; top: {{ p.ny }}px">{{ p.first }}<sc-if value="{{ p.more }}" hint-placeholder-val="{{ false }}"><span style="padding: 0 6px; border-radius: 999px; background: #EFEDE6; font-size: 11px">+1</span></sc-if></span>
+      </div>
+    </sc-for>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const people = [
+      { id: 'nit', name: 'Nit Gami', initials: 'NG', level: 'top', boss: null, depts: ['Operations', 'Accounts'] },
+      { id: 'meera', name: 'Meera Shah', initials: 'MS', level: 'top', boss: null, depts: ['Accounts', 'Sales'] },
+      { id: 'ravi', name: 'Ravi Kumar', initials: 'RK', level: 'middle', boss: 'nit', depts: ['Operations'] },
+      { id: 'priya', name: 'Priya Nair', initials: 'PN', level: 'middle', boss: 'meera', depts: ['Sales'] },
+      { id: 'asha', name: 'Asha Patel', initials: 'AP', level: 'lower', boss: 'ravi', depts: ['Operations'] },
+      { id: 'kiran', name: 'Kiran Rao', initials: 'KR', level: 'lower', boss: 'ravi', depts: ['Operations'] },
+      { id: 'manoj', name: 'Manoj Iyer', initials: 'MI', level: 'lower', boss: 'ravi', depts: ['Operations', 'Sales'] },
+      { id: 'esha', name: 'Esha Desai', initials: 'ED', level: 'lower', boss: 'priya', depts: ['Sales'] }
+    ];
+    const CX = 560, CY = 392;
+    const EDGE = { top: 120, middle: 230, lower: 330 }, RING = { top: 64, middle: 176, lower: 282 };
+    const INK = { top: '#0C447C', middle: '#3B6D11', lower: '#854F0B' };
+    const SECTORS = [{ name: 'Accounts', start: -150 }, { name: 'Operations', start: -30 }, { name: 'Sales', start: 90 }];
+    const rad = (d) => d * Math.PI / 180;
+    const spot = {};
+    SECTORS.forEach((s) => ['top', 'middle', 'lower'].forEach((l) => {
+      const here = people.filter((p) => p.depts[0] === s.name && p.level === l);
+      here.forEach((p, i) => { const a = rad(s.start + ((i + 1) / (here.length + 1)) * 120); spot[p.id] = { x: CX + RING[l] * Math.cos(a), y: CY + RING[l] * Math.sin(a) }; });
+    }));
+    const ray = (a, from, to) => ({ x: Math.round(CX + from * Math.cos(rad(a))), y: Math.round(CY + from * Math.sin(rad(a))), len: to - from, deg: a });
+    const disc = (r, bg) => ({ x: CX - r, y: CY - r, size: 2 * r, bg });
+    return {
+      discs: [disc(EDGE.lower, 'rgba(250,238,218,0.95)'), disc(EDGE.middle, 'rgba(234,243,222,0.98)'), disc(EDGE.top, '#E6F1FB')],
+      dividers: SECTORS.map((s) => ray(s.start, 0, EDGE.lower)),
+      lines: people.filter((p) => p.boss).map((p) => {
+        const a = spot[p.boss], b = spot[p.id], dx = b.x - a.x, dy = b.y - a.y;
+        return { x: Math.round(a.x), y: Math.round(a.y), len: Math.round(Math.hypot(dx, dy)), deg: Math.round(Math.atan2(dy, dx) * 1800 / Math.PI) / 10 };
+      }),
+      depts: SECTORS.map((s) => {
+        const a = rad(s.start + 60), n = people.filter((p) => p.depts.includes(s.name)).length;
+        return { name: s.name, count: n, x: Math.round(CX + 356 * Math.cos(a)), y: Math.round(CY + 356 * Math.sin(a)) };
+      }),
+      people: people.map((p) => {
+        const c = spot[p.id];
+        return {
+          initials: p.initials, first: p.name.split(' ')[0], ring: INK[p.level], more: p.depts.length > 1,
+          label: p.name + ', ' + p.level + ' management, ' + p.depts.join(' and '),
+          fx: Math.round(c.x - 27), fy: Math.round(c.y - 27), cx: Math.round(c.x), ny: Math.round(c.y + 32)
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

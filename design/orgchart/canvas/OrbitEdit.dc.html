@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Org chart, editable orbit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.face{position:absolute;display:grid;place-items:center;width:60px;height:60px;padding:0;border:0;border-radius:999px;background:#FFFFFF;font:inherit;font-size:17px;color:#393939;cursor:grab}
+.face.locked{cursor:pointer}
+.face:focus-visible,.seg:focus-visible,.btn:focus-visible{outline:1px solid #5F5E5A;outline-offset:3px}
+.name{position:absolute;transform:translateX(-50%);padding:2px 10px;border-radius:999px;background:rgba(255,255,255,0.92);font-size:13px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.seg{flex:1;height:36px;border:0;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.seg:disabled{cursor:not-allowed}
+.btn{height:36px;padding:0 14px;border:0;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+</style>
+</helmet>
+<div style="position: relative; width: 1200px; height: 880px; box-sizing: border-box; padding: 32px 40px; font-family: 'Urbanist', system-ui, sans-serif; color: #393939; background: linear-gradient(180deg, #D9D9D9, #BDBDBD)">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px">
+    <h1 style="margin: 0; font-size: 24px; font-weight: 500">Org chart</h1>
+    <p style="margin: 0; font-size: 14px">Drag a face onto another ring to change their level.</p>
+  </div>
+  <div style="display: flex; gap: 16px; height: 760px">
+    <aside style="width: 300px; flex: none; display: flex; flex-direction: column; gap: 16px">
+      <section style="padding: 20px; border-radius: 28px; background: rgba(255,255,255,0.9); box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 10px 24px rgba(0,0,0,.06)">
+        <sc-if value="{{ panel.open }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <p style="margin: 0; font-size: 18px; font-weight: 500">{{ panel.name }}</p>
+            <p style="margin: 2px 0 0; font-size: 13px; color: #5F5E5A">{{ panel.line }}</p>
+            <p style="margin: 16px 0 8px; font-size: 13px">Level</p>
+            <div role="radiogroup" aria-label="Level" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #EFEDE6">
+              <sc-for list="{{ panel.levels }}" as="lv" hint-placeholder-count="3">
+                <button type="button" role="radio" class="seg" aria-checked="{{ lv.on }}" disabled="{{ lv.disabled }}" onClick="{{ lv.pick }}" style="background: {{ lv.bg }}; color: {{ lv.fg }}">{{ lv.label }}</button>
+              </sc-for>
+            </div>
+            <p style="margin: 14px 0 0; font-size: 13px; color: #5F5E5A">{{ panel.note }}</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ panel.empty }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <p style="margin: 0 0 8px; font-size: 18px; font-weight: 500">Your team</p>
+            <p style="margin: 0 0 6px; font-size: 14px">Leaders sit in the middle. Each ring out is the next level.</p>
+            <p style="margin: 0; font-size: 14px">Drag a face to another ring, or select one to change it here.</p>
+          </div>
+        </sc-if>
+      </section>
+      <section style="padding: 16px 20px; border-radius: 28px; background: rgba(255,255,255,0.7)">
+        <sc-for list="{{ legend }}" as="l" hint-placeholder-count="3">
+          <p style="margin: 0 0 6px; display: flex; align-items: center; gap: 10px; font-size: 14px">
+            <span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 999px; background: {{ l.bg }}; box-shadow: inset 0 0 0 2px {{ l.ink }}"></span>
+            {{ l.text }}
+          </p>
+        </sc-for>
+      </section>
+    </aside>
+
+    <section aria-label="Org chart" onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" onDrop="{{ onDrop }}" style="position: relative; flex: 1; border-radius: 28px; background: rgba(255,255,255,0.4); overflow: hidden">
+      <sc-for list="{{ discs }}" as="d" hint-placeholder-count="3">
+        <div aria-hidden="true" style="position: absolute; left: {{ d.x }}px; top: {{ d.y }}px; width: {{ d.size }}px; height: {{ d.size }}px; border-radius: 999px; background: {{ d.bg }}; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.8); outline: {{ d.outline }}; outline-offset: -4px"></div>
+      </sc-for>
+      <sc-for list="{{ labels }}" as="l" hint-placeholder-count="3">
+        <p style="position: absolute; left: {{ cx }}px; top: {{ l.y }}px; transform: translateX(-50%); margin: 0; font-size: 13px; font-weight: 500; color: {{ l.ink }}; pointer-events: none">{{ l.text }}</p>
+      </sc-for>
+      <sc-for list="{{ lines }}" as="ln" hint-placeholder-count="6">
+        <div aria-hidden="true" style="position: absolute; pointer-events: none; left: {{ ln.x }}px; top: {{ ln.y }}px; width: {{ ln.len }}px; height: 0; border-top: 2px solid rgba(57,57,57,0.28); transform-origin: 0 0; transform: rotate({{ ln.deg }}deg)"></div>
+      </sc-for>
+      <sc-for list="{{ people }}" as="p" hint-placeholder-count="8">
+        <div>
+          <button type="button" class="{{ p.cls }}" draggable="{{ p.movable }}" onDragStart="{{ p.onDragStart }}" onDragEnd="{{ p.onDragEnd }}" onClick="{{ p.select }}" aria-label="{{ p.label }}" aria-pressed="{{ p.selected }}" style="left: {{ p.fx }}px; top: {{ p.fy }}px; opacity: {{ p.opacity }}; box-shadow: 0 0 0 {{ p.ringW }}px {{ p.ring }}, 0 10px 24px rgba(0,0,0,.12)">{{ p.initials }}</button>
+          <span class="name" style="left: {{ p.cx }}px; top: {{ p.ny }}px">{{ p.first }}</span>
+        </div>
+      </sc-for>
+    </section>
+  </div>
+  <sc-if value="{{ toast.open }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 18px; border-radius: 999px; background: #393939; color: #FFFFFF; font-size: 15px; white-space: nowrap; box-shadow: 0 14px 40px rgba(0,0,0,.2)">
+      {{ toast.text }}
+      <button type="button" class="btn" onClick="{{ toast.undo }}" style="background: rgba(255,255,255,0.14); color: #FFFFFF">Undo</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":880}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      people: [
+        { id: 'nit', name: 'Nit Gami', initials: 'NG', title: 'Founder', level: 'top', boss: null, owner: true },
+        { id: 'meera', name: 'Meera Shah', initials: 'MS', title: 'Director', level: 'top', boss: null },
+        { id: 'ravi', name: 'Ravi Kumar', initials: 'RK', title: 'Operations manager', level: 'middle', boss: 'nit' },
+        { id: 'priya', name: 'Priya Nair', initials: 'PN', title: 'Sales manager', level: 'middle', boss: 'meera' },
+        { id: 'asha', name: 'Asha Patel', initials: 'AP', title: 'Shift lead', level: 'lower', boss: 'ravi' },
+        { id: 'kiran', name: 'Kiran Rao', initials: 'KR', title: 'Team leader', level: 'lower', boss: 'ravi' },
+        { id: 'manoj', name: 'Manoj Iyer', initials: 'MI', title: 'Store supervisor', level: 'lower', boss: 'ravi' },
+        { id: 'esha', name: 'Esha Desai', initials: 'ED', title: 'Sales lead', level: 'lower', boss: 'priya' }
+      ],
+      drag: null, over: null, selected: null, toast: null, undo: null
+    };
+  }
+  rank(l) { return { top: 3, middle: 2, lower: 1 }[l]; }
+  title(l) { return { top: 'Top management', middle: 'Middle management', lower: 'Lower management' }[l]; }
+  bossFor(p, level, list, avoid) {
+    if (level === 'top') return null;
+    let b = p.boss ? list.find((m) => m.id === p.boss) : null;
+    while (b) { if (b.id !== avoid && this.rank(b.level) > this.rank(level)) return b.id; b = b.boss ? list.find((m) => m.id === b.boss) : null; }
+    const any = list.filter((m) => m.id !== p.id && m.id !== avoid && this.rank(m.level) > this.rank(level)).sort((a, c) => this.rank(a.level) - this.rank(c.level))[0];
+    return any ? any.id : null;
+  }
+  // Each face's angle: where it was dropped, else its spot in the team-by-team layout.
+  geo(people) {
+    const kids = (id) => people.filter((p) => p.boss === id);
+    const pos = {};
+    let cursor = 0;
+    const place = (p) => { const ch = kids(p.id); if (!ch.length) { pos[p.id] = cursor + 0.5; cursor += 1; return; } const s = cursor; ch.forEach(place); pos[p.id] = (s + cursor) / 2; };
+    people.filter((p) => !p.boss).sort((a, b) => (b.owner ? 1 : 0) - (a.owner ? 1 : 0)).forEach(place);
+    return { ang: (p) => (p.angle != null ? p.angle : -90 + (pos[p.id] / cursor) * 360) };
+  }
+  // p lands exactly where it was dropped; everyone else stays put. New manager: the nearest face in
+  // the nearest ring inside. Anyone they led who'd now be level with them goes to the nearest face inside.
+  move(id, level, angle) {
+    const list = this.state.people;
+    const p = list.find((x) => x.id === id);
+    if (!p || p.owner) return this.setState({ drag: null, over: null });
+    const { ang } = this.geo(list);
+    const to = angle != null ? angle : ang(p);
+    let next = list.map((x) => Object.assign({}, x, { angle: ang(x) }));
+    const gap = (a, b) => Math.abs((((a - b) % 360) + 540) % 360 - 180);
+    const nearest = (lvl, a, avoid) => {
+      for (let r = this.rank(lvl) + 1; r <= 3; r++) {
+        const c = next.filter((m) => m.id !== avoid && this.rank(m.level) === r).sort((x, y) => gap(x.angle, a) - gap(y.angle, a));
+        if (c.length) return c[0].id;
+      }
+      return null;
+    };
+    const boss = level === 'top' ? null : nearest(level, to, id);
+    next = next.map((x) => (x.id === id ? Object.assign({}, x, { level, boss, angle: to }) : x));
+    next = next.map((r) => (r.boss === id && this.rank(r.level) >= this.rank(level) ? Object.assign({}, r, { boss: nearest(r.level, r.angle, id) }) : r));
+    const b = boss ? list.find((m) => m.id === boss).name.split(' ')[0] : null;
+    const who = p.name.split(' ')[0];
+    this.setState({ people: next, undo: list, drag: null, over: null, toast: (p.level === level ? who + ' moved' : who + ' moved to ' + this.title(level)) + (b ? ', reporting to ' + b + '.' : '.') });
+  }
+  renderVals() {
+    const { people, drag, over, selected, toast } = this.state;
+    const W = 804, CX = 402, CY = 380, RING = { top: 74, middle: 196, lower: 316 }, EDGE = { top: 134, middle: 256, lower: 372 };
+    const INK = { top: '#0C447C', middle: '#3B6D11', lower: '#854F0B' };
+    const { ang } = this.geo(people);
+    const at = (p) => { const a = ang(p) * Math.PI / 180; return { x: CX + RING[p.level] * Math.cos(a), y: CY + RING[p.level] * Math.sin(a) }; };
+    // Where a drag is over: which ring, and at what angle (the face lands exactly there).
+    const ringAt = (e) => {
+      const r = e.currentTarget.getBoundingClientRect(), k = r.width / W;
+      const x = (e.clientX - r.left) / k - CX, y = (e.clientY - r.top) / k - CY, d = Math.hypot(x, y);
+      return { ring: d <= EDGE.top ? 'top' : d <= EDGE.middle ? 'middle' : d <= EDGE.lower ? 'lower' : null, a: Math.atan2(y, x) * 180 / Math.PI };
+    };
+    const disc = (key, bg) => ({ x: CX - EDGE[key], y: CY - EDGE[key], size: 2 * EDGE[key], bg, outline: over === key ? '2px dashed ' + INK[key] : '2px dashed transparent' });
+    const sp = selected ? people.find((p) => p.id === selected) : null;
+    const spBoss = sp && sp.boss ? people.find((m) => m.id === sp.boss) : null;
+    return {
+      cx: CX,
+      discs: [disc('lower', 'rgba(250,238,218,0.95)'), disc('middle', 'rgba(234,243,222,0.98)'), disc('top', '#E6F1FB')],
+      labels: [
+        { y: CY - EDGE.lower + 12, text: 'Lower management', ink: '#633806' },
+        { y: CY - EDGE.middle + 12, text: 'Middle management', ink: '#27500A' },
+        { y: CY - EDGE.top + 12, text: 'Top', ink: '#0C447C' }
+      ],
+      lines: people.filter((p) => p.boss).map((p) => {
+        const a = at(people.find((m) => m.id === p.boss)), b = at(p), dx = b.x - a.x, dy = b.y - a.y;
+        return { x: Math.round(a.x), y: Math.round(a.y), len: Math.round(Math.hypot(dx, dy)), deg: Math.round(Math.atan2(dy, dx) * 1800 / Math.PI) / 10 };
+      }),
+      people: people.map((p) => {
+        const c = at(p), isSel = selected === p.id;
+        return {
+          initials: p.initials, first: p.name.split(' ')[0],
+          cls: 'face' + (p.owner ? ' locked' : ''), movable: !p.owner, selected: isSel,
+          ring: INK[p.level], ringW: isSel ? 5 : 3, opacity: drag === p.id ? '0.5' : '1',
+          label: p.name + ', ' + this.title(p.level) + (p.owner ? ', owner' : '') + '. Select to change',
+          fx: Math.round(c.x - 30), fy: Math.round(c.y - 30), cx: Math.round(c.x), ny: Math.round(c.y + 36),
+          onDragStart: (e) => { if (p.owner) return e.preventDefault(); e.dataTransfer.setData('text/plain', p.id); e.dataTransfer.effectAllowed = 'move'; this.setState({ drag: p.id, toast: null }); },
+          onDragEnd: () => this.setState({ drag: null, over: null }),
+          select: () => this.setState({ selected: isSel ? null : p.id })
+        };
+      }),
+      onDragOver: (e) => { if (!this.state.drag) return; e.preventDefault(); const r = ringAt(e).ring; if (r !== this.state.over) this.setState({ over: r }); },
+      onDragLeave: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) this.setState({ over: null }); },
+      onDrop: (e) => { e.preventDefault(); const h = ringAt(e); if (this.state.drag && h.ring) this.move(this.state.drag, h.ring, h.a); else this.setState({ drag: null, over: null }); },
+      panel: sp ? {
+        open: true, empty: false, name: sp.name,
+        line: sp.title + (spBoss ? ' · Reports to ' + spBoss.name.split(' ')[0] : ''),
+        levels: ['top', 'middle', 'lower'].map((l) => {
+          const on = sp.level === l;
+          return { label: { top: 'Top', middle: 'Middle', lower: 'Lower' }[l], on, disabled: !!sp.owner, bg: on ? '#393939' : 'transparent', fg: on ? '#FFFFFF' : '#393939', pick: () => this.move(sp.id, l) };
+        }),
+        note: sp.owner ? 'The owner always stays in Top management.' : 'Moving someone down who leads people sends their people to the next manager up.'
+      } : { open: false, empty: true },
+      legend: [
+        { text: 'Top management', bg: '#E6F1FB', ink: '#0C447C' },
+        { text: 'Middle management', bg: '#EAF3DE', ink: '#3B6D11' },
+        { text: 'Lower management', bg: '#FAEEDA', ink: '#854F0B' }
+      ],
+      toast: { open: !!toast, text: toast || '', undo: () => this.setState({ people: this.state.undo || people, undo: null, toast: null }) }
+    };
+  }
+}
+</script>
+</body>
+</html>

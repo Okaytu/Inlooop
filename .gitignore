@@ -1,0 +1,61 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# browser screenshots from design reviews
+/.playwright-mcp/
+
+# Supabase CLI state
+/supabase/.temp/
+
+# local test database (design/phase10/pg-harness/run.sh) and its log
+/design/phase10/pg-harness/data/
+/design/phase10/pg-harness/pg.log
+
+# generated test-company seed output (accounts, SQL, facts)
+/design/seed/out/
+
+# session notes kept by the Remember plugin
+/.remember/
+
+# persona testers: screenshots, reports and the real-ids guard list
+/design/qa/out/

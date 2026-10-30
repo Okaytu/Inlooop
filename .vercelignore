@@ -1,0 +1,8 @@
+# Never upload local secrets; the live values are set in Vercel's environment variables.
+.env*
+# Local tooling and notes the build doesn't need.
+.remember
+.playwright-mcp
+supabase/.temp
+# Design references and source photos (the app serves its copies from public/).
+design
