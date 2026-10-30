@@ -17,6 +17,11 @@ assert.equal(link.slice(2).map((n) => (n as { v: string }).v).join(""), ", thank
 const m = parseInline("Pay ₹12,40,000 by 30 Oct or Rs. 4,80,000 on 27/10/2026, thanks");
 assert.deepEqual(m.filter((n) => n.t === "amount" || n.t === "date").map((n) => (n as { v: string }).v), ["₹12,40,000", "30 Oct", "Rs. 4,80,000", "27/10/2026"]);
 assert.deepEqual(kinds("version 3 of 12 items"), ["text"], "plain numbers are left alone");
+// Other currencies: a symbol or a code before, a code after; codes in capitals only
+const money = parseInline("Budget $5,000 or US$4.5k, €200, £1,000, ¥30000, AED 750, 2.5k USD, 900 SGD and $1.2m; the usd tab and 12 aud stay text");
+assert.deepEqual(money.filter((n) => n.t === "amount").map((n) => (n as { v: string }).v),
+  ["$5,000", "US$4.5k", "€200", "£1,000", "¥30000", "AED 750", "2.5k USD", "900 SGD", "$1.2m"]);
+assert.deepEqual(kinds("Paid Rs 500 and ₹2 crore"), ["text", "amount", "text", "amount"], "rupees as before");
 // Mentions: only people given, longest name first
 assert.deepEqual(parseInline("ask @Anil Sharma and @Nobody", ["Anil", "Anil Sharma"]).filter((n) => n.t === "mention"), [{ t: "mention", v: "@Anil Sharma" }]);
 // Blocks

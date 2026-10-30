@@ -3,8 +3,8 @@
 //   **bold**   *italic*   __underline__
 //   - a bullet     • a bullet     1. a numbered line
 //   [ ] a step: on save it becomes a checklist item and the line leaves the description
-// Shown, a web address is a link, "@Name" of someone on the task is picked out, and ₹ amounts and dates
-// are highlighted. Pure functions: components/RichText.tsx draws them, components/FormatBox.tsx edits them.
+// Shown, a web address is a link, "@Name" of someone on the task is picked out, and amounts (₹, $, €, £,
+// ¥, or a code such as USD or AED) and dates are highlighted. Pure functions: components/RichText.tsx draws them, components/FormatBox.tsx edits them.
 // Check: node design/richtext/richtext-check.ts
 export type Inline =
   | { t: "text"; v: string }
@@ -18,6 +18,8 @@ export type Block =
   | { t: "todo"; done: boolean; c: Inline[] };
 
 const MONTHS = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December";
+const CODES = "INR|USD|EUR|GBP|AED|SGD|AUD|CAD|JPY|CHF|SAR|QAR|NZD|HKD";
+const SIZES = "lakhs?|crores?|cr|k|m|mn|million|bn|billion";
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // The first of these to match, leftmost, wins; marks open their own text and are read again inside.
@@ -29,7 +31,9 @@ function inlineRe(people: string[]) {
     String.raw`(?<i>(?<![*\w])\*(?![\s*])[^*\n]+?(?<![\s*])\*(?![*\w]))`,
     String.raw`(?<link>https?:\/\/[^\s<>"']+)`,
     ...(names.length ? [String.raw`(?<mention>@(?:${names.join("|")}))`] : []),
-    String.raw`(?<amount>(?:₹|\bRs\.?)\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:lakhs?|crores?|cr|k)\b)?)`,
+    // Rupees, and the common currencies (the owner, 30 Oct 2026): a symbol or a code before the number,
+    // or a code after it ("USD 500", "500 AED"); codes only in capitals, so words stay words.
+    String.raw`(?<amount>(?:₹|\bRs\.?|\b(?:US|A|C|S)\$|\$|€|£|¥|\b(?:${CODES})\b)\s?\d(?:[\d,]*\d)?(?:\.\d+)?(?:\s?(?:${SIZES})\b)?|\b\d(?:[\d,]*\d)?(?:\.\d+)?(?:\s?(?:${SIZES}))?\s?(?:${CODES})\b)`,
     String.raw`(?<date>\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b|\b\d{1,2}(?:st|nd|rd|th)?\s(?:${MONTHS})\.?(?:\s\d{4})?\b)`,
   ];
   return new RegExp(parts.join("|"), "g");
